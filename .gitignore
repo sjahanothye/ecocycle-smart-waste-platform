@@ -21,3 +21,7 @@ Thumbs.db
 # TypeScript incremental cache
 *.tsbuildinfo
 next-env.d.ts
+
+# Assignment specification files (local only)
+Assignment-10_CAT_0014.md
+Assignment-10_CAT_0014.pdf
