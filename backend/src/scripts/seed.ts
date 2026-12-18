@@ -173,6 +173,94 @@ async function seed() {
       pricePerKg: 12,
       isActive: true,
     },
+    {
+      name: 'Textile & Garment Scrap',
+      description:
+        'Clean used clothing, denim, and garment factory fabric offcuts recycled into fiber and rags.',
+      image:
+        'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=900&q=80',
+      acceptedItems: [
+        'Old clothes & denim jeans',
+        'Garment cutting jhut & fabric rolls',
+        'Cotton bedsheets & curtains',
+        'Tailoring cotton offcuts',
+      ],
+      pricePerKg: 30,
+      isActive: true,
+    },
+    {
+      name: 'Batteries & Power Cells',
+      description:
+        'Safe collection and neutralization of spent lead-acid, lithium-ion, and household batteries.',
+      image:
+        'https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=900&q=80',
+      acceptedItems: [
+        'IPS & automotive lead-acid batteries',
+        'Laptop & smartphone battery packs',
+        'Old power banks & UPS cells',
+        'Rechargeable AA/AAA cells',
+      ],
+      pricePerKg: 95,
+      isActive: true,
+    },
+    {
+      name: 'Rubber & Tires',
+      description:
+        'Worn vehicle tires, tubes, and industrial rubber scrap processed into crumb rubber.',
+      image:
+        'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=900&q=80',
+      acceptedItems: [
+        'Used car & motorcycle tires',
+        'Bicycle inner tubes',
+        'Rubber mats & conveyor strips',
+        'Factory rubber gaskets',
+      ],
+      pricePerKg: 35,
+      isActive: true,
+    },
+    {
+      name: 'Wood & Furniture Waste',
+      description:
+        'Untreated timber, broken wooden furniture, and shipping pallets repurposed into particleboard.',
+      image:
+        'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=900&q=80',
+      acceptedItems: [
+        'Broken wooden chairs & tables',
+        'Shipping pallets & crates',
+        'Plywood & carpentry offcuts',
+        'Clean construction timber',
+      ],
+      pricePerKg: 22,
+      isActive: true,
+    },
+    {
+      name: 'Used Cooking Oil & Fats',
+      description:
+        'Filtered restaurant and household waste cooking oil refined into clean biodiesel.',
+      image:
+        'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=900&q=80',
+      acceptedItems: [
+        'Used restaurant fryer oil (sealed)',
+        'Household cooking oil leftovers',
+        'Expired vegetable & palm oil',
+      ],
+      pricePerKg: 40,
+      isActive: true,
+    },
+    {
+      name: 'Medical Packaging (Non-Infectious)',
+      description:
+        'Clean, non-hazardous pharmaceutical blister packs, empty bottles, and clinic cardboard.',
+      image:
+        'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=900&q=80',
+      acceptedItems: [
+        'Empty medicine blister strips',
+        'Clean syrup glass & plastic bottles',
+        'Pharmacy outer paper cartons',
+      ],
+      pricePerKg: 50,
+      isActive: true,
+    },
   ];
 
   for (const cat of categories) {
