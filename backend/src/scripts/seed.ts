@@ -1,0 +1,274 @@
+import { connectDB } from '../config/db.js';
+import { env } from '../config/env.js';
+import { auth } from '../lib/auth.js';
+import { User, type UserRole } from '../models/User.js';
+import { WasteCategory } from '../models/WasteCategory.js';
+import { ServiceArea } from '../models/ServiceArea.js';
+import { RecyclingCenter } from '../models/RecyclingCenter.js';
+
+async function ensureUser(params: {
+  name: string;
+  email: string;
+  password: string;
+  phone: string;
+  role: UserRole;
+}) {
+  const existing = await User.findOne({ email: params.email.toLowerCase() });
+  if (existing) {
+    if (existing.role !== params.role || existing.isActive !== true) {
+      existing.role = params.role;
+      existing.isActive = true;
+      existing.emailVerified = true;
+      await existing.save();
+    }
+    console.log(`User already exists: ${params.email} (${params.role})`);
+    return existing;
+  }
+
+  const created = await auth.api.signUpEmail({
+    body: {
+      name: params.name,
+      email: params.email.toLowerCase(),
+      password: params.password,
+      phone: params.phone,
+    },
+  });
+
+  if (!created?.user?.id) {
+    throw new Error(`Failed to create seeded user: ${params.email}`);
+  }
+
+  const updated = await User.findByIdAndUpdate(
+    created.user.id,
+    {
+      $set: {
+        role: params.role,
+        phone: params.phone,
+        isActive: true,
+        emailVerified: true,
+      },
+    },
+    { new: true }
+  );
+
+  console.log(`Seeded ${params.role}: ${params.email}`);
+  return updated;
+}
+
+async function seed() {
+  await connectDB();
+
+  // 1. Seed initial Admin, demo Operator, and demo Customer
+  await ensureUser({
+    name: env.adminName,
+    email: env.adminEmail,
+    password: env.adminPassword,
+    phone: env.adminPhone,
+    role: 'admin',
+  });
+
+  await ensureUser({
+    name: 'Tariq Mahmud (Operator)',
+    email: 'operator@ecocycle.com',
+    password: 'Operator@123456',
+    phone: '+8801711111111',
+    role: 'operator',
+  });
+
+  await ensureUser({
+    name: 'Nadia Rahman (Customer)',
+    email: 'customer@ecocycle.com',
+    password: 'Customer@123456',
+    phone: '+8801722222222',
+    role: 'customer',
+  });
+
+  // 2. Seed Waste Categories
+  const categories = [
+    {
+      name: 'Plastic & Polymers',
+      description:
+        'Clean household and commercial plastics sorted for pelletizing and manufacturing.',
+      image:
+        'https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=900&q=80',
+      acceptedItems: [
+        'PET water & soda bottles',
+        'HDPE detergent jugs',
+        'Clean food containers',
+        'Packaging films & wrap',
+      ],
+      pricePerKg: 1.5,
+      isActive: true,
+    },
+    {
+      name: 'Paper & Cardboard',
+      description:
+        'Dry paper, office documents, newspapers, and corrugated cardboard boxes.',
+      image:
+        'https://images.unsplash.com/photo-1589634749000-1e72ec00a13f?auto=format&fit=crop&w=900&q=80',
+      acceptedItems: [
+        'Corrugated shipping boxes',
+        'Newspapers & magazines',
+        'Office printer paper',
+        'Paperboard packaging',
+      ],
+      pricePerKg: 1.0,
+      isActive: true,
+    },
+    {
+      name: 'Glass Containers',
+      description:
+        'Clear, green, and amber glass bottles and jars ready for crushing and remelting.',
+      image:
+        'https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&w=900&q=80',
+      acceptedItems: [
+        'Beverage glass bottles',
+        'Food & jam jars',
+        'Cosmetic glass containers',
+      ],
+      pricePerKg: 1.25,
+      isActive: true,
+    },
+    {
+      name: 'Metal & Aluminum',
+      description:
+        'Ferrous and non-ferrous scrap metals including cans, tins, and household fixtures.',
+      image:
+        'https://images.unsplash.com/photo-1567393528677-d6adae7d4a0a?auto=format&fit=crop&w=900&q=80',
+      acceptedItems: [
+        'Aluminum beverage cans',
+        'Tin food cans',
+        'Copper & brass scrap',
+        'Small steel fixtures',
+      ],
+      pricePerKg: 2.5,
+      isActive: true,
+    },
+    {
+      name: 'Electronic Waste (E-Waste)',
+      description:
+        'Safe recovery of circuit boards, cables, and obsolete electronics to prevent toxic landfilling.',
+      image:
+        'https://images.unsplash.com/photo-1550009158-9ebf69173e03?auto=format&fit=crop&w=900&q=80',
+      acceptedItems: [
+        'Old laptops & smartphones',
+        'Chargers & copper cables',
+        'Keyboards & monitors',
+        'Small home appliances',
+      ],
+      pricePerKg: 3.5,
+      isActive: true,
+    },
+    {
+      name: 'Organic & Green Waste',
+      description:
+        'Biodegradable kitchen scraps and yard trimmings converted into nutrient-rich compost.',
+      image:
+        'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80',
+      acceptedItems: [
+        'Fruit & vegetable peels',
+        'Coffee grounds & tea leaves',
+        'Garden leaves & grass clippings',
+      ],
+      pricePerKg: 0.75,
+      isActive: true,
+    },
+  ];
+
+  for (const cat of categories) {
+    await WasteCategory.updateOne(
+      { name: cat.name },
+      { $setOnInsert: cat },
+      { upsert: true }
+    );
+  }
+  console.log('Seeded waste categories.');
+
+  // 3. Seed Service Areas
+  const areas = [
+    {
+      name: 'Dhanmondi',
+      city: 'Dhaka',
+      description: 'Residential & commercial pickup coverage across Dhanmondi.',
+      isActive: true,
+    },
+    {
+      name: 'Gulshan',
+      city: 'Dhaka',
+      description: 'Daily scheduled waste sorting & pickup for Gulshan 1 & 2.',
+      isActive: true,
+    },
+    {
+      name: 'Banani',
+      city: 'Dhaka',
+      description: 'Office & household recyclable collection in Banani.',
+      isActive: true,
+    },
+    {
+      name: 'Uttara',
+      city: 'Dhaka',
+      description: 'All sectors of Uttara covered with morning & afternoon slots.',
+      isActive: true,
+    },
+    {
+      name: 'Mirpur',
+      city: 'Dhaka',
+      description: 'Community recycling & household waste pickup in Mirpur.',
+      isActive: true,
+    },
+  ];
+
+  for (const area of areas) {
+    await ServiceArea.updateOne(
+      { name: area.name, city: area.city },
+      { $setOnInsert: area },
+      { upsert: true }
+    );
+  }
+  console.log('Seeded service areas.');
+
+  // 4. Seed Recycling Centers
+  const centers = [
+    {
+      name: 'EcoCycle North Sorting Hub',
+      address: 'Plot 14, Industrial Eco Zone, Uttara',
+      city: 'Dhaka',
+      phone: '+8801733000001',
+      supportedCategories: ['Plastic & Polymers', 'Paper & Cardboard', 'Metal & Aluminum'],
+      isActive: true,
+    },
+    {
+      name: 'GreenLoop Central MRF',
+      address: '28 Tejgaon Industrial Area',
+      city: 'Dhaka',
+      phone: '+8801733000002',
+      supportedCategories: ['Glass Containers', 'Electronic Waste (E-Waste)', 'Plastic & Polymers'],
+      isActive: true,
+    },
+    {
+      name: 'BioEarth Composting Facility',
+      address: 'Road 9, Savar Eco Park',
+      city: 'Dhaka',
+      phone: '+8801733000003',
+      supportedCategories: ['Organic & Green Waste', 'Paper & Cardboard'],
+      isActive: true,
+    },
+  ];
+
+  for (const center of centers) {
+    await RecyclingCenter.updateOne(
+      { name: center.name },
+      { $setOnInsert: center },
+      { upsert: true }
+    );
+  }
+  console.log('Seeded recycling centers.');
+
+  console.log('Database seeding completed!');
+  process.exit(0);
+}
+
+seed().catch((err) => {
+  console.error('Seed failed:', err);
+  process.exit(1);
+});
