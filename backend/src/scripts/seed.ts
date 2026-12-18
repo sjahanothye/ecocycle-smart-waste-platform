@@ -216,6 +216,42 @@ async function seed() {
       description: 'Community recycling & household waste pickup in Mirpur.',
       isActive: true,
     },
+    {
+      name: 'Luxmibazar',
+      city: 'Old Dhaka',
+      description: 'Household, campus & market recyclable collection in Luxmibazar.',
+      isActive: true,
+    },
+    {
+      name: 'Wari',
+      city: 'Old Dhaka',
+      description: 'Residential & commercial waste pickup coverage across Wari.',
+      isActive: true,
+    },
+    {
+      name: 'Sadarghat',
+      city: 'Old Dhaka',
+      description: 'Commercial packaging, plastic & riverfront area waste collection.',
+      isActive: true,
+    },
+    {
+      name: 'Lalbagh',
+      city: 'Old Dhaka',
+      description: 'Daily doorstep waste sorting & scheduled pickup in Lalbagh.',
+      isActive: true,
+    },
+    {
+      name: 'Chawkbazar',
+      city: 'Old Dhaka',
+      description: 'Wholesale market cardboard, plastic & recyclable pickup service.',
+      isActive: true,
+    },
+    {
+      name: 'Sutrapur',
+      city: 'Old Dhaka',
+      description: 'Neighborhood waste collection & recycling hub coverage in Sutrapur.',
+      isActive: true,
+    },
   ];
 
   for (const area of areas) {
