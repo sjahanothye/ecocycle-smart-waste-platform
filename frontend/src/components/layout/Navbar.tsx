@@ -33,6 +33,7 @@ export function Navbar() {
   const { user, isLoading, logout } = useAuth();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [showAnnouncement, setShowAnnouncement] = useState(true);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -53,6 +54,21 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-indigo-100 bg-white/90 backdrop-blur-md">
+      {showAnnouncement && (
+        <div className="relative bg-gradient-to-r from-indigo-900 via-indigo-700 to-cyan-700 px-8 py-1.5 text-center text-[11px] font-medium text-white sm:text-xs">
+          <span>
+            Dhaka Metro Active Zones • Same-Day Pickup Scheduling • Transparent Actual-Weight Billing in ৳
+          </span>
+          <button
+            type="button"
+            onClick={() => setShowAnnouncement(false)}
+            aria-label="Dismiss announcement"
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded p-0.5 text-white/80 hover:bg-white/15 hover:text-white"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-2.5">

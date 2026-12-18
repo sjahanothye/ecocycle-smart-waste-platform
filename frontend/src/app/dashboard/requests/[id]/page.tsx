@@ -8,6 +8,7 @@ import {
   CreditCard,
   Loader2,
   MapPin,
+  Printer,
   Recycle,
   Truck,
   XCircle,
@@ -16,6 +17,7 @@ import { toast } from 'sonner';
 import { apiFetch } from '@/lib/api';
 import type { CollectionRequest, PaymentRecord } from '@/lib/types';
 import { formatCurrency, formatDate } from '@/lib/utils';
+import { printCollectionInvoice } from '@/lib/invoice';
 import {
   PaymentStatusBadge,
   RequestStatusBadge,
@@ -149,6 +151,22 @@ export default function CustomerRequestDetailsPage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {(request.paymentStatus === 'PAID' || request.finalTotalFee !== undefined) && (
+            <button
+              type="button"
+              onClick={() =>
+                printCollectionInvoice(
+                  request,
+                  payments.find((p) => p.status === 'PAID') || payments[0]
+                )
+              }
+              className="inline-flex items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-800 hover:bg-indigo-100"
+            >
+              <Printer className="h-4 w-4" />
+              Print / Save Invoice
+            </button>
+          )}
+
           {canCancel && (
             <button
               type="button"

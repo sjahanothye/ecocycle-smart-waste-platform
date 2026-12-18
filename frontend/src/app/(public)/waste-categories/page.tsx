@@ -137,7 +137,11 @@ export default function WasteCategoriesPage() {
                     Details
                   </button>
                   <Link
-                    href={pickupHref}
+                    href={
+                      user?.role === 'customer'
+                        ? `/dashboard/request-pickup?category=${cat._id}`
+                        : pickupHref
+                    }
                     className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-indigo-700 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-800"
                   >
                     Request Pickup
@@ -195,7 +199,11 @@ export default function WasteCategoriesPage() {
                 Close
               </button>
               <Link
-                href={pickupHref}
+                href={
+                  user?.role === 'customer'
+                    ? `/dashboard/request-pickup?category=${activeCategory._id}`
+                    : pickupHref
+                }
                 className="rounded-xl bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800"
               >
                 Request Pickup

@@ -108,7 +108,11 @@ export default function ServicesPage() {
                 )}
                 <div className="mt-6 pt-2">
                   <Link
-                    href={pickupHref}
+                    href={
+                      user?.role === 'customer'
+                        ? `/dashboard/request-pickup?category=${cat._id}`
+                        : pickupHref
+                    }
                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-800 transition hover:bg-indigo-700 hover:text-white"
                   >
                     Request Pickup

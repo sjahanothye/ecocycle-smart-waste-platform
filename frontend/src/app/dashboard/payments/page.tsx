@@ -1,10 +1,11 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { Eye, Search } from 'lucide-react';
+import { Eye, Printer, Search } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
 import type { PaginationMeta, PaymentRecord } from '@/lib/types';
 import { formatCurrency, formatDateTime } from '@/lib/utils';
+import { printPaymentTransactionReceipt } from '@/lib/invoice';
 import { TableSkeleton } from '@/components/ui/Skeleton';
 import { PaymentStatusBadge } from '@/components/ui/StatusBadge';
 import { Pagination } from '@/components/ui/Pagination';
@@ -197,6 +198,16 @@ export default function CustomerPaymentsPage() {
               <dd className="text-slate-800">
                 {formatDateTime(selected.paidAt || selected.createdAt)}
               </dd>
+            </div>
+            <div className="flex justify-end border-t border-slate-100 pt-4">
+              <button
+                type="button"
+                onClick={() => printPaymentTransactionReceipt(selected)}
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-700 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-800"
+              >
+                <Printer className="h-4 w-4" />
+                Print / Save Receipt
+              </button>
             </div>
           </dl>
         )}
