@@ -38,6 +38,16 @@ const allowedOrigins = Array.from(
   )
 );
 
+export function isAllowedOrigin(origin: string | undefined): boolean {
+  if (!origin) return true;
+  const clean = origin.trim().replace(/\/+$/, '');
+  if (allowedOrigins.includes(clean)) return true;
+  if (/^https:\/\/ecocycle-smart-waste-platform(-[a-z0-9-]+)*\.vercel\.app$/i.test(clean)) {
+    return true;
+  }
+  return false;
+}
+
 export const env = {
   port: Number(process.env.PORT) || 5000,
   nodeEnv: process.env.NODE_ENV || 'development',

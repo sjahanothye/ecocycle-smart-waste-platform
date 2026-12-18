@@ -2,7 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import { toNodeHandler } from 'better-auth/node';
-import { env } from './config/env.js';
+import { env, isAllowedOrigin } from './config/env.js';
 import { auth } from './lib/auth.js';
 import { notFoundHandler, globalErrorHandler } from './middleware/error.js';
 import publicRoutes from './routes/public.routes.js';
@@ -20,7 +20,13 @@ export function createApp() {
 
   app.use(
     cors({
-      origin: env.allowedOrigins,
+      origin: (origin, callback) => {
+        if (isAllowedOrigin(origin)) {
+          callback(null, true);
+        } else {
+          callback(new Error(`CORS blocked for origin: ${origin}`));
+        }
+      },
       credentials: true,
       methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
       allowedHeaders: ['Content-Type', 'Authorization'],

@@ -14,7 +14,11 @@ export const auth = betterAuth({
   baseURL: env.betterAuthUrl,
   secret: env.betterAuthSecret,
   trustedOrigins: Array.from(
-    new Set([...env.allowedOrigins, env.betterAuthUrl])
+    new Set([
+      ...env.allowedOrigins,
+      'https://ecocycle-smart-waste-platform-*.vercel.app',
+      env.betterAuthUrl,
+    ])
   ),
   emailAndPassword: {
     enabled: true,
