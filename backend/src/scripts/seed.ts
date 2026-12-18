@@ -76,6 +76,38 @@ async function seed() {
   });
 
   await ensureUser({
+    name: 'Rafiqul Islam (Operator)',
+    email: 'rafiq.operator@ecocycle.com',
+    password: 'Operator@123456',
+    phone: '+8801711111112',
+    role: 'operator',
+  });
+
+  await ensureUser({
+    name: 'Mehedi Hasan (Operator)',
+    email: 'mehedi.operator@ecocycle.com',
+    password: 'Operator@123456',
+    phone: '+8801711111113',
+    role: 'operator',
+  });
+
+  await ensureUser({
+    name: 'Kamrul Hasan (Operator)',
+    email: 'kamrul.operator@ecocycle.com',
+    password: 'Operator@123456',
+    phone: '+8801711111114',
+    role: 'operator',
+  });
+
+  await ensureUser({
+    name: 'Sadia Afrin (Operator)',
+    email: 'sadia.operator@ecocycle.com',
+    password: 'Operator@123456',
+    phone: '+8801711111115',
+    role: 'operator',
+  });
+
+  await ensureUser({
     name: 'Nadia Rahman (Customer)',
     email: 'customer@ecocycle.com',
     password: 'Customer@123456',
