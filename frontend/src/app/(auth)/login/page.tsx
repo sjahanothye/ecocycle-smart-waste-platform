@@ -115,7 +115,9 @@ export default function LoginPage() {
     setGoogleLoading(true);
     try {
       const appUrl =
-        process.env.NEXT_PUBLIC_APP_URL || window.location.origin;
+        typeof window !== 'undefined'
+          ? window.location.origin
+          : process.env.NEXT_PUBLIC_APP_URL || '';
       await authClient.signIn.social({
         provider: 'google',
         callbackURL: `${appUrl}/dashboard`,

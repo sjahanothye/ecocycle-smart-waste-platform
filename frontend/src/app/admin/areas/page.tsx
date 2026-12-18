@@ -1,16 +1,21 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { Plus, Pencil, Trash2, Loader2 } from 'lucide-react';
+import { Plus, Pencil, Trash2, Loader2, Search } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '@/lib/api';
 import type { ServiceArea } from '@/lib/types';
 import { TableSkeleton } from '@/components/ui/Skeleton';
 import { ConfirmDialog, Modal } from '@/components/ui/Modal';
+import { Pagination } from '@/components/ui/Pagination';
 
 export default function AdminAreasPage() {
   const [areas, setAreas] = useState<ServiceArea[]>([]);
   const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState('');
+  const [cityFilter, setCityFilter] = useState('ALL');
+  const [page, setPage] = useState(1);
+  const pageSize = 10;
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<ServiceArea | null>(null);
   const [saving, setSaving] = useState(false);
@@ -109,6 +114,23 @@ export default function AdminAreasPage() {
     }
   };
 
+  const cities = Array.from(new Set(areas.map((a) => a.city))).sort();
+  const filteredAreas = areas.filter((a) => {
+    const matchesSearch =
+      !search.trim() ||
+      a.name.toLowerCase().includes(search.toLowerCase()) ||
+      a.city.toLowerCase().includes(search.toLowerCase()) ||
+      a.description.toLowerCase().includes(search.toLowerCase());
+    const matchesCity = cityFilter === 'ALL' || a.city === cityFilter;
+    return matchesSearch && matchesCity;
+  });
+  const totalPages = Math.max(1, Math.ceil(filteredAreas.length / pageSize));
+  const safePage = Math.min(page, totalPages);
+  const paginatedAreas = filteredAreas.slice(
+    (safePage - 1) * pageSize,
+    safePage * pageSize
+  );
+
   return (
     <div className="space-y-5">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
@@ -117,7 +139,7 @@ export default function AdminAreasPage() {
             Manage Collection Areas
           </h2>
           <p className="text-sm text-slate-500">
-            Customers can only request pickups from active service areas
+            Customers can only request pickups from active service areas ({areas.length} total)
           </p>
         </div>
         <button
@@ -128,6 +150,37 @@ export default function AdminAreasPage() {
           <Plus className="h-4 w-4" />
           Add Service Area
         </button>
+      </div>
+
+      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:grid-cols-2">
+        <div className="relative">
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+            }}
+            placeholder="Search area or city..."
+            className="w-full rounded-xl border border-slate-200 py-2 pl-9 pr-3 text-sm"
+          />
+        </div>
+        <select
+          value={cityFilter}
+          onChange={(e) => {
+            setCityFilter(e.target.value);
+            setPage(1);
+          }}
+          className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+        >
+          <option value="ALL">All Cities / Zones</option>
+          {cities.map((c) => (
+            <option key={c} value={c}>
+              {c}
+            </option>
+          ))}
+        </select>
       </div>
 
       {loading ? (
@@ -146,7 +199,7 @@ export default function AdminAreasPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {areas.map((area) => (
+                {paginatedAreas.map((area) => (
                   <tr key={area._id} className="hover:bg-slate-50/70">
                     <td className="px-4 py-3 font-bold text-slate-900">
                       {area.name}
@@ -189,6 +242,15 @@ export default function AdminAreasPage() {
               </tbody>
             </table>
           </div>
+          <Pagination
+            pagination={{
+              page: safePage,
+              limit: pageSize,
+              total: filteredAreas.length,
+              totalPages,
+            }}
+            onPageChange={setPage}
+          />
         </div>
       )}
 

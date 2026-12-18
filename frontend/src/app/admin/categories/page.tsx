@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { Plus, Pencil, Trash2, Loader2 } from 'lucide-react';
+import { Plus, Pencil, Trash2, Loader2, Eye, Search, CheckCircle2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { apiFetch } from '@/lib/api';
 import type { WasteCategory } from '@/lib/types';
@@ -13,6 +13,9 @@ import { ImageUploadField } from '@/components/shared/ImageUploadField';
 export default function AdminCategoriesPage() {
   const [categories, setCategories] = useState<WasteCategory[]>([]);
   const [loading, setLoading] = useState(true);
+  const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState<'ALL' | 'ACTIVE' | 'INACTIVE'>('ALL');
+  const [viewTarget, setViewTarget] = useState<WasteCategory | null>(null);
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<WasteCategory | null>(null);
@@ -131,6 +134,18 @@ export default function AdminCategoriesPage() {
     }
   };
 
+  const filteredCategories = categories.filter((c) => {
+    const matchesSearch =
+      !search.trim() ||
+      c.name.toLowerCase().includes(search.toLowerCase()) ||
+      c.description.toLowerCase().includes(search.toLowerCase());
+    const matchesStatus =
+      statusFilter === 'ALL' ||
+      (statusFilter === 'ACTIVE' && c.isActive) ||
+      (statusFilter === 'INACTIVE' && !c.isActive);
+    return matchesSearch && matchesStatus;
+  });
+
   return (
     <div className="space-y-5">
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
@@ -152,6 +167,30 @@ export default function AdminCategoriesPage() {
         </button>
       </div>
 
+      <div className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:grid-cols-2">
+        <div className="relative">
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search categories..."
+            className="w-full rounded-xl border border-slate-200 py-2 pl-9 pr-3 text-sm"
+          />
+        </div>
+        <select
+          value={statusFilter}
+          onChange={(e) =>
+            setStatusFilter(e.target.value as 'ALL' | 'ACTIVE' | 'INACTIVE')
+          }
+          className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+        >
+          <option value="ALL">All Statuses</option>
+          <option value="ACTIVE">Active Categories</option>
+          <option value="INACTIVE">Inactive Categories</option>
+        </select>
+      </div>
+
       {loading ? (
         <TableSkeleton rows={5} />
       ) : (
@@ -168,7 +207,7 @@ export default function AdminCategoriesPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {categories.map((cat) => (
+                {filteredCategories.map((cat) => (
                   <tr key={cat._id} className="hover:bg-slate-50/70">
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
@@ -204,6 +243,14 @@ export default function AdminCategoriesPage() {
                     </td>
                     <td className="px-4 py-3 text-right">
                       <div className="inline-flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setViewTarget(cat)}
+                          className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-100"
+                          title="View Details"
+                        >
+                          <Eye className="h-4 w-4" />
+                        </button>
                         <button
                           type="button"
                           onClick={() => openEdit(cat)}
@@ -341,6 +388,47 @@ export default function AdminCategoriesPage() {
         message={`Are you sure you want to remove "${deleteTarget?.name}"? If it is already used in collection records, it will be deactivated instead of deleted.`}
         confirmLabel="Proceed"
       />
+
+      <Modal
+        open={Boolean(viewTarget)}
+        onClose={() => setViewTarget(null)}
+        title={viewTarget?.name || ''}
+        description={
+          viewTarget
+            ? `Rate: ${formatCurrency(viewTarget.pricePerKg)}/kg • Status: ${viewTarget.isActive ? 'Active' : 'Inactive'}`
+            : ''
+        }
+      >
+        {viewTarget && (
+          <div className="space-y-4">
+            <img
+              src={viewTarget.image}
+              alt={viewTarget.name}
+              className="h-52 w-full rounded-xl object-cover"
+            />
+            <p className="text-sm text-slate-600">{viewTarget.description}</p>
+            <div>
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Accepted Items
+              </h4>
+              <ul className="mt-2 space-y-1.5">
+                {(viewTarget.acceptedItems?.length
+                  ? viewTarget.acceptedItems
+                  : ['No specific examples listed']
+                ).map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-2 text-sm text-slate-700"
+                  >
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-indigo-600" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
+      </Modal>
     </div>
   );
 }
