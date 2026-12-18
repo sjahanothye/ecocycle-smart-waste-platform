@@ -34,7 +34,7 @@ function PaymentCancelContent() {
         {requestId && (
           <Link
             href={`/dashboard/requests/${requestId}`}
-            className="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
+            className="rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800"
           >
             Back to Request & Retry
           </Link>
@@ -55,7 +55,7 @@ export default function PaymentCancelPage() {
     <Suspense
       fallback={
         <div className="flex justify-center py-16">
-          <Loader2 className="h-8 w-8 animate-spin text-emerald-700" />
+          <Loader2 className="h-8 w-8 animate-spin text-indigo-700" />
         </div>
       }
     >

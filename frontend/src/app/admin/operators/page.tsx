@@ -163,7 +163,7 @@ export default function AdminOperatorsPage() {
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
+          className="inline-flex items-center gap-2 rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800"
         >
           <Plus className="h-4 w-4" />
           Create Operator
@@ -227,14 +227,14 @@ export default function AdminOperatorsPage() {
                         {op.stats.totalAssigned} assigned /{' '}
                         {op.stats.completedCount} completed
                       </td>
-                      <td className="px-4 py-3 font-semibold text-emerald-700">
+                      <td className="px-4 py-3 font-semibold text-indigo-700">
                         {op.stats.totalCollectedKg} kg
                       </td>
                       <td className="px-4 py-3">
                         <span
                           className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                             op.isActive
-                              ? 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-indigo-100 text-indigo-800'
                               : 'bg-slate-200 text-slate-600'
                           }`}
                         >
@@ -344,7 +344,7 @@ export default function AdminOperatorsPage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
             >
               {saving && <Loader2 className="h-4 w-4 animate-spin" />}
               Create Operator
@@ -389,7 +389,7 @@ export default function AdminOperatorsPage() {
               type="checkbox"
               checked={isActive}
               onChange={(e) => setIsActive(e.target.checked)}
-              className="h-4 w-4 rounded text-emerald-700"
+              className="h-4 w-4 rounded text-indigo-700"
             />
             Account Active
           </label>
@@ -404,7 +404,7 @@ export default function AdminOperatorsPage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
             >
               {saving && <Loader2 className="h-4 w-4 animate-spin" />}
               Save Changes

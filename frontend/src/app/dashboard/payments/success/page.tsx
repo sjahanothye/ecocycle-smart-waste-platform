@@ -47,7 +47,7 @@ function PaymentSuccessContent() {
     <div className="mx-auto max-w-lg rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
       {status === 'verifying' && (
         <>
-          <Loader2 className="mx-auto h-12 w-12 animate-spin text-emerald-700" />
+          <Loader2 className="mx-auto h-12 w-12 animate-spin text-indigo-700" />
           <h2 className="mt-4 text-xl font-bold text-slate-900">
             Verifying Payment
           </h2>
@@ -57,7 +57,7 @@ function PaymentSuccessContent() {
 
       {status === 'success' && (
         <>
-          <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
+          <CheckCircle2 className="mx-auto h-12 w-12 text-indigo-600" />
           <h2 className="mt-4 text-xl font-bold text-slate-900">
             Payment Verified!
           </h2>
@@ -66,7 +66,7 @@ function PaymentSuccessContent() {
             {requestId && (
               <Link
                 href={`/dashboard/requests/${requestId}`}
-                className="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
+                className="rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800"
               >
                 View Request
               </Link>
@@ -92,7 +92,7 @@ function PaymentSuccessContent() {
             {requestId && (
               <Link
                 href={`/dashboard/requests/${requestId}`}
-                className="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
+                className="rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800"
               >
                 Retry Payment
               </Link>
@@ -115,7 +115,7 @@ export default function PaymentSuccessPage() {
     <Suspense
       fallback={
         <div className="flex justify-center py-16">
-          <Loader2 className="h-8 w-8 animate-spin text-emerald-700" />
+          <Loader2 className="h-8 w-8 animate-spin text-indigo-700" />
         </div>
       }
     >

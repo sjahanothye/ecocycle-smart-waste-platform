@@ -203,10 +203,10 @@ export default function AdminRequestDetailsPage() {
 
       {/* Admin Assignment Box */}
       {(canApprove || canReassign) && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5">
+        <div className="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-5">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
             <div className="flex-1">
-              <label className="block text-sm font-bold text-emerald-950">
+              <label className="block text-sm font-bold text-indigo-950">
                 {canApprove
                   ? 'Assign Active Operator & Approve Request'
                   : 'Reassign Operator (Before Collection Starts)'}
@@ -214,7 +214,7 @@ export default function AdminRequestDetailsPage() {
               <select
                 value={selectedOperatorId}
                 onChange={(e) => setSelectedOperatorId(e.target.value)}
-                className="mt-2 w-full rounded-xl border border-emerald-200 bg-white px-3 py-2.5 text-sm text-slate-800"
+                className="mt-2 w-full rounded-xl border border-indigo-200 bg-white px-3 py-2.5 text-sm text-slate-800"
               >
                 <option value="">Select an active operator...</option>
                 {operators.map((op) => (
@@ -230,7 +230,7 @@ export default function AdminRequestDetailsPage() {
                 type="button"
                 disabled={actionLoading}
                 onClick={handleApproveAndAssign}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
               >
                 {actionLoading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -285,7 +285,7 @@ export default function AdminRequestDetailsPage() {
             {request.scheduledPickupDate && (
               <div>
                 <dt className="text-slate-400">Confirmed Schedule</dt>
-                <dd className="font-semibold text-emerald-700">
+                <dd className="font-semibold text-indigo-700">
                   {formatDate(request.scheduledPickupDate)} (
                   {request.scheduledTimeSlot})
                 </dd>
@@ -326,7 +326,7 @@ export default function AdminRequestDetailsPage() {
             </div>
             <div className="flex justify-between">
               <dt className="text-slate-500">Final Fee</dt>
-              <dd className="text-base font-extrabold text-emerald-700">
+              <dd className="text-base font-extrabold text-indigo-700">
                 {request.finalTotalFee !== undefined
                   ? formatCurrency(request.finalTotalFee)
                   : 'Pending'}
@@ -377,7 +377,7 @@ export default function AdminRequestDetailsPage() {
                   <td className="px-4 py-3 font-medium">
                     {item.actualWeightKg}
                   </td>
-                  <td className="px-4 py-3 font-semibold text-emerald-700">
+                  <td className="px-4 py-3 font-semibold text-indigo-700">
                     {item.recyclableWeightKg}
                   </td>
                   <td className="px-4 py-3">{item.nonRecyclableWeightKg}</td>

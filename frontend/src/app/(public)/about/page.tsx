@@ -6,7 +6,7 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-3xl text-center">
-        <span className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-semibold text-emerald-800">
+        <span className="inline-flex items-center gap-2 rounded-full bg-indigo-100 px-3.5 py-1 text-xs font-semibold text-indigo-800">
           <Leaf className="h-3.5 w-3.5" />
           About EcoCycle
         </span>
@@ -45,7 +45,7 @@ export default function AboutPage() {
               key={card.title}
               className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
             >
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700">
                 <Icon className="h-5 w-5" />
               </div>
               <h2 className="mt-4 text-lg font-bold text-slate-900">
@@ -59,10 +59,10 @@ export default function AboutPage() {
         })}
       </div>
 
-      <div className="mt-14 flex flex-col items-center justify-between gap-6 rounded-3xl bg-emerald-900 p-8 text-white sm:flex-row sm:p-10">
+      <div className="mt-14 flex flex-col items-center justify-between gap-6 rounded-3xl bg-indigo-900 p-8 text-white sm:flex-row sm:p-10">
         <div>
           <h3 className="text-2xl font-bold">Ready to recycle responsibly?</h3>
-          <p className="mt-1 text-sm text-emerald-100">
+          <p className="mt-1 text-sm text-indigo-100">
             Explore our active waste categories or request a pickup today.
           </p>
         </div>
@@ -75,7 +75,7 @@ export default function AboutPage() {
           </Link>
           <Link
             href="/register"
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-emerald-400"
+            className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-cyan-300"
           >
             Get Started <ArrowRight className="h-4 w-4" />
           </Link>

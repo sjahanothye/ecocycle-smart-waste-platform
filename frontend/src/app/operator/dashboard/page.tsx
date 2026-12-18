@@ -114,7 +114,7 @@ export default function OperatorDashboardPage() {
       label: 'Completed Requests',
       value: s?.completedRequests ?? 0,
       icon: CheckCircle2,
-      color: 'bg-emerald-100 text-emerald-700',
+      color: 'bg-indigo-100 text-indigo-700',
     },
     {
       label: 'Total Collected Waste',
@@ -138,7 +138,7 @@ export default function OperatorDashboardPage() {
         <div className="flex gap-2">
           <Link
             href="/operator/requests"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800"
           >
             Assigned Requests <ArrowRight className="h-4 w-4" />
           </Link>

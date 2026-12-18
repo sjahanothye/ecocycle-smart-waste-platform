@@ -67,14 +67,14 @@ export function DashboardShell({
       >
         <div className="flex h-16 items-center justify-between border-b border-slate-100 px-5">
           <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-white">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-700 text-white">
               <Leaf className="h-5 w-5" />
             </div>
             <div>
               <span className="text-base font-bold text-slate-900">
-                Eco<span className="text-emerald-700">Cycle</span>
+                Eco<span className="text-indigo-700">Cycle</span>
               </span>
-              <p className="text-[10px] font-semibold uppercase tracking-wider text-emerald-700">
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-indigo-700">
                 {user?.role || 'Portal'} Panel
               </p>
             </div>
@@ -100,8 +100,8 @@ export function DashboardShell({
                 className={cn(
                   'flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition',
                   active
-                    ? 'bg-emerald-700 text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-emerald-50 hover:text-emerald-800'
+                    ? 'bg-indigo-700 text-white shadow-sm'
+                    : 'text-slate-600 hover:bg-indigo-50 hover:text-indigo-800'
                 )}
               >
                 <Icon className="h-4 w-4 shrink-0" />
@@ -177,7 +177,7 @@ export function DashboardShell({
                     className="h-7 w-7 rounded-full object-cover"
                   />
                 ) : (
-                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-800">
+                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-800">
                     {user.name?.charAt(0).toUpperCase()}
                   </div>
                 )}
@@ -185,7 +185,7 @@ export function DashboardShell({
                   <p className="max-w-[140px] truncate text-xs font-semibold text-slate-900">
                     {user.name}
                   </p>
-                  <p className="text-[10px] font-medium capitalize text-emerald-700">
+                  <p className="text-[10px] font-medium capitalize text-indigo-700">
                     {user.role}
                   </p>
                 </div>

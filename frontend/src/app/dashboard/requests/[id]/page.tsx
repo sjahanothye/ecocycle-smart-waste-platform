@@ -110,7 +110,7 @@ export default function CustomerRequestDetailsPage() {
         <p className="text-sm text-slate-600">Collection request not found.</p>
         <Link
           href="/dashboard/requests"
-          className="mt-4 inline-block text-sm font-semibold text-emerald-700 hover:underline"
+          className="mt-4 inline-block text-sm font-semibold text-indigo-700 hover:underline"
         >
           Back to My Requests
         </Link>
@@ -165,7 +165,7 @@ export default function CustomerRequestDetailsPage() {
               type="button"
               disabled={paying}
               onClick={handlePayNow}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-800 disabled:opacity-50"
             >
               {paying ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -199,7 +199,7 @@ export default function CustomerRequestDetailsPage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-            <MapPin className="h-4 w-4 text-emerald-700" />
+            <MapPin className="h-4 w-4 text-indigo-700" />
             Pickup Details
           </div>
           <dl className="mt-3 space-y-2 text-xs">
@@ -225,7 +225,7 @@ export default function CustomerRequestDetailsPage() {
             {request.scheduledPickupDate && (
               <div>
                 <dt className="text-slate-400">Confirmed Schedule</dt>
-                <dd className="font-semibold text-emerald-800">
+                <dd className="font-semibold text-indigo-800">
                   {formatDate(request.scheduledPickupDate)} (
                   {request.scheduledTimeSlot})
                 </dd>
@@ -236,7 +236,7 @@ export default function CustomerRequestDetailsPage() {
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-            <Truck className="h-4 w-4 text-emerald-700" />
+            <Truck className="h-4 w-4 text-indigo-700" />
             Operator & Collection
           </div>
           <dl className="mt-3 space-y-2 text-xs">
@@ -272,7 +272,7 @@ export default function CustomerRequestDetailsPage() {
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-            <CreditCard className="h-4 w-4 text-emerald-700" />
+            <CreditCard className="h-4 w-4 text-indigo-700" />
             Fee Summary
           </div>
           <dl className="mt-3 space-y-2 text-xs">
@@ -284,7 +284,7 @@ export default function CustomerRequestDetailsPage() {
             </div>
             <div className="flex justify-between border-t border-slate-100 pt-2">
               <dt className="text-slate-500">Final Collection Fee</dt>
-              <dd className="text-base font-extrabold text-emerald-800">
+              <dd className="text-base font-extrabold text-indigo-800">
                 {request.finalTotalFee !== undefined
                   ? formatCurrency(request.finalTotalFee)
                   : 'Pending weighing'}
@@ -297,7 +297,7 @@ export default function CustomerRequestDetailsPage() {
       {/* Waste Items & Recycling Summary */}
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs">
         <div className="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-          <Recycle className="h-4 w-4 text-emerald-700" />
+          <Recycle className="h-4 w-4 text-indigo-700" />
           <h3 className="text-sm font-bold text-slate-900">
             Waste Categories & Recycling Summary
           </h3>
@@ -330,7 +330,7 @@ export default function CustomerRequestDetailsPage() {
                   <td className="px-4 py-3 font-medium text-slate-900">
                     {item.actualWeightKg} kg
                   </td>
-                  <td className="px-4 py-3 text-emerald-700 font-semibold">
+                  <td className="px-4 py-3 text-indigo-700 font-semibold">
                     {item.recyclableWeightKg} kg
                   </td>
                   <td className="px-4 py-3 text-slate-600">

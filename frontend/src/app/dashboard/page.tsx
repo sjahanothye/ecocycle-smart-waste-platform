@@ -80,7 +80,7 @@ export default function CustomerOverviewPage() {
       label: 'Completed Collections',
       value: s?.completedCollections ?? 0,
       icon: CheckCircle2,
-      color: 'bg-emerald-100 text-emerald-700',
+      color: 'bg-indigo-100 text-indigo-700',
     },
     {
       label: 'Total Waste Collected',
@@ -107,7 +107,7 @@ export default function CustomerOverviewPage() {
         </div>
         <Link
           href="/dashboard/request-pickup"
-          className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800"
+          className="inline-flex items-center gap-2 rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-800"
         >
           <PlusCircle className="h-4 w-4" />
           Request Waste Pickup
@@ -159,7 +159,7 @@ export default function CustomerOverviewPage() {
                   <span className="text-xs font-semibold text-slate-700">
                     {row.status.replace(/_/g, ' ')}
                   </span>
-                  <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-emerald-700 shadow-2xs">
+                  <span className="rounded-full bg-white px-2.5 py-0.5 text-xs font-bold text-indigo-700 shadow-2xs">
                     {row.count}
                   </span>
                 </div>
@@ -175,7 +175,7 @@ export default function CustomerOverviewPage() {
             </h3>
             <Link
               href="/dashboard/requests"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 hover:underline"
             >
               View All <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -215,7 +215,7 @@ export default function CustomerOverviewPage() {
                       <td className="py-3 text-right">
                         <Link
                           href={`/dashboard/requests/${req._id}`}
-                          className="text-xs font-semibold text-emerald-700 hover:underline"
+                          className="text-xs font-semibold text-indigo-700 hover:underline"
                         >
                           Details
                         </Link>

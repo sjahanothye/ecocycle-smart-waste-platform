@@ -223,9 +223,9 @@ export default function RequestPickupPage() {
             }}
             className={`flex items-center justify-center gap-2 rounded-xl px-2 py-2.5 text-xs font-semibold transition ${
               step === s.num
-                ? 'bg-emerald-700 text-white'
+                ? 'bg-indigo-700 text-white'
                 : step > s.num
-                  ? 'bg-emerald-50 text-emerald-800'
+                  ? 'bg-indigo-50 text-indigo-800'
                   : 'text-slate-400'
             }`}
           >
@@ -265,8 +265,8 @@ export default function RequestPickupPage() {
                       onClick={() => toggleCategory(cat)}
                       className={`flex items-start gap-3.5 rounded-2xl border p-4 text-left transition ${
                         isSelected
-                          ? 'border-emerald-600 bg-emerald-50/70 ring-2 ring-emerald-600/20'
-                          : 'border-slate-200 bg-white hover:border-emerald-300'
+                          ? 'border-indigo-600 bg-indigo-50/70 ring-2 ring-indigo-600/20'
+                          : 'border-slate-200 bg-white hover:border-indigo-300'
                       }`}
                     >
                       <img
@@ -280,13 +280,13 @@ export default function RequestPickupPage() {
                             {cat.name}
                           </h3>
                           {isSelected && (
-                            <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-700" />
+                            <CheckCircle2 className="h-5 w-5 shrink-0 text-indigo-700" />
                           )}
                         </div>
                         <p className="mt-1 line-clamp-2 text-xs text-slate-500">
                           {cat.description}
                         </p>
-                        <p className="mt-2 text-xs font-bold text-emerald-700">
+                        <p className="mt-2 text-xs font-bold text-indigo-700">
                           {formatCurrency(cat.pricePerKg)} / kg
                         </p>
                       </div>
@@ -320,7 +320,7 @@ export default function RequestPickupPage() {
                     <h3 className="text-base font-bold text-slate-900">
                       {item.categoryName}
                     </h3>
-                    <span className="text-xs font-semibold text-emerald-700">
+                    <span className="text-xs font-semibold text-indigo-700">
                       {formatCurrency(item.pricePerKg)} / kg
                     </span>
                   </div>
@@ -342,7 +342,7 @@ export default function RequestPickupPage() {
                             e.target.value
                           )
                         }
-                        className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none"
+                        className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none"
                       />
                     </div>
                     <div>
@@ -360,7 +360,7 @@ export default function RequestPickupPage() {
                           )
                         }
                         placeholder="e.g., 2 bags of sorted bottles"
-                        className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none"
+                        className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -401,7 +401,7 @@ export default function RequestPickupPage() {
                   <select
                     value={serviceAreaId}
                     onChange={(e) => setServiceAreaId(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-10 pr-3 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none"
+                    className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-10 pr-3 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none"
                   >
                     {areas.map((a) => (
                       <option key={a._id} value={a._id}>
@@ -421,7 +421,7 @@ export default function RequestPickupPage() {
                   value={pickupAddress}
                   onChange={(e) => setPickupAddress(e.target.value)}
                   placeholder="House #, Road #, Apartment / Floor, Landmarks"
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none"
                 />
               </div>
 
@@ -434,7 +434,7 @@ export default function RequestPickupPage() {
                   min={new Date().toISOString().split('T')[0]}
                   value={preferredPickupDate}
                   onChange={(e) => setPreferredPickupDate(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none"
                 />
               </div>
 
@@ -445,7 +445,7 @@ export default function RequestPickupPage() {
                 <select
                   value={preferredTimeSlot}
                   onChange={(e) => setPreferredTimeSlot(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none"
                 >
                   {TIME_SLOTS.map((slot) => (
                     <option key={slot} value={slot}>
@@ -464,7 +464,7 @@ export default function RequestPickupPage() {
                   value={additionalInstructions}
                   onChange={(e) => setAdditionalInstructions(e.target.value)}
                   placeholder="Gate code, contact person, or handling notes..."
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none"
                 />
               </div>
             </div>
@@ -474,7 +474,7 @@ export default function RequestPickupPage() {
         {step === 4 && (
           <div className="space-y-5">
             <div className="flex items-center gap-2.5">
-              <PackageCheck className="h-6 w-6 text-emerald-700" />
+              <PackageCheck className="h-6 w-6 text-indigo-700" />
               <div>
                 <h2 className="text-lg font-bold text-slate-900">
                   Step 4: Review & Submit Request
@@ -517,9 +517,9 @@ export default function RequestPickupPage() {
               </table>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 rounded-xl border border-emerald-100 bg-emerald-50/70 p-4 text-sm sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 rounded-xl border border-indigo-100 bg-indigo-50/70 p-4 text-sm sm:grid-cols-2">
               <div>
-                <p className="text-xs font-semibold uppercase text-emerald-800">
+                <p className="text-xs font-semibold uppercase text-indigo-800">
                   Pickup Location
                 </p>
                 <p className="mt-1 font-medium text-slate-900">
@@ -530,13 +530,13 @@ export default function RequestPickupPage() {
                 </p>
               </div>
               <div>
-                <p className="text-xs font-semibold uppercase text-emerald-800">
+                <p className="text-xs font-semibold uppercase text-indigo-800">
                   Preferred Schedule
                 </p>
                 <p className="mt-1 font-medium text-slate-900">
                   {preferredPickupDate} ({preferredTimeSlot})
                 </p>
-                <p className="mt-2 text-base font-extrabold text-emerald-800">
+                <p className="mt-2 text-base font-extrabold text-indigo-800">
                   Estimated Fee: {formatCurrency(estimatedTotalFee)}
                 </p>
               </div>
@@ -560,7 +560,7 @@ export default function RequestPickupPage() {
             <button
               type="button"
               onClick={handleNext}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-800"
             >
               Continue
               <ChevronRight className="h-4 w-4" />
@@ -570,7 +570,7 @@ export default function RequestPickupPage() {
               type="button"
               disabled={submitting}
               onClick={handleSubmit}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-indigo-700 px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-800 disabled:opacity-50"
             >
               {submitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

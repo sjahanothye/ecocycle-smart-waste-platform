@@ -29,7 +29,7 @@ export default function AccessDeniedPage() {
         {user ? (
           <Link
             href={dashboardHref}
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800"
+            className="inline-flex items-center gap-2 rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-800"
           >
             <LayoutDashboard className="h-4 w-4" />
             Go to My Dashboard
@@ -37,7 +37,7 @@ export default function AccessDeniedPage() {
         ) : (
           <Link
             href="/login"
-            className="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800"
+            className="rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-800"
           >
             Login
           </Link>

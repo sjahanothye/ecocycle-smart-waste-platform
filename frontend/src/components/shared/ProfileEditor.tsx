@@ -57,17 +57,17 @@ export function ProfileEditor() {
           <img
             src={image}
             alt={name}
-            className="h-16 w-16 rounded-2xl object-cover ring-2 ring-emerald-100"
+            className="h-16 w-16 rounded-2xl object-cover ring-2 ring-indigo-100"
           />
         ) : (
-          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100 text-xl font-bold text-emerald-800">
+          <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-indigo-100 text-xl font-bold text-indigo-800">
             {user.name?.charAt(0).toUpperCase()}
           </div>
         )}
         <div>
           <h2 className="text-xl font-bold text-slate-900">{user.name}</h2>
           <p className="text-sm text-slate-500">{user.email}</p>
-          <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-semibold capitalize text-emerald-800">
+          <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-indigo-100 px-2.5 py-0.5 text-xs font-semibold capitalize text-indigo-800">
             <Shield className="h-3 w-3" />
             {user.role}
           </span>
@@ -86,7 +86,7 @@ export function ProfileEditor() {
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-3 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-3 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none"
             />
           </div>
         </div>
@@ -117,7 +117,7 @@ export function ProfileEditor() {
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+88017XXXXXXXX"
-              className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-3 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none"
+              className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-3 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none"
             />
           </div>
         </div>
@@ -133,7 +133,7 @@ export function ProfileEditor() {
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:opacity-50"
+            className="inline-flex items-center gap-2 rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-800 disabled:opacity-50"
           >
             {saving ? (
               <Loader2 className="h-4 w-4 animate-spin" />

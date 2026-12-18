@@ -83,16 +83,16 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-emerald-50 via-white to-teal-50 px-4 py-12 dark:from-slate-950 dark:via-slate-950 dark:to-emerald-950/30">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-teal-50 px-4 py-12 dark:from-slate-950 dark:via-slate-950 dark:to-indigo-950/30">
       <div className="absolute right-4 top-4">
         <ThemeToggle />
       </div>
       <Link href="/" className="mb-6 flex items-center gap-2.5">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-700 text-white shadow-sm">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-700 text-white shadow-sm">
           <Leaf className="h-5 w-5" />
         </div>
         <span className="text-2xl font-bold text-slate-900">
-          Eco<span className="text-emerald-700">Cycle</span>
+          Eco<span className="text-indigo-700">Cycle</span>
         </span>
       </Link>
 
@@ -117,7 +117,7 @@ export default function RegisterPage() {
                 type="text"
                 {...register('name')}
                 placeholder="Nadia Rahman"
-                className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-3 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-3 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
               />
             </div>
             {errors.name && (
@@ -135,7 +135,7 @@ export default function RegisterPage() {
                 type="email"
                 {...register('email')}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-3 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-3 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
               />
             </div>
             {errors.email && (
@@ -153,7 +153,7 @@ export default function RegisterPage() {
                 type="tel"
                 {...register('phone')}
                 placeholder="+88017XXXXXXXX"
-                className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-3 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-3 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
               />
             </div>
             {errors.phone && (
@@ -171,7 +171,7 @@ export default function RegisterPage() {
                 type={showPassword ? 'text' : 'password'}
                 {...register('password')}
                 placeholder="Minimum 8 characters"
-                className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-10 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-10 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
               />
               <button
                 type="button"
@@ -196,7 +196,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 disabled:opacity-50"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-800 disabled:opacity-50"
           >
             {submitting ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -243,7 +243,7 @@ export default function RegisterPage() {
           Already have an account?{' '}
           <Link
             href="/login"
-            className="font-semibold text-emerald-700 hover:underline"
+            className="font-semibold text-indigo-700 hover:underline"
           >
             Sign In
           </Link>

@@ -97,7 +97,7 @@ async function seed() {
         'Clean food containers',
         'Packaging films & wrap',
       ],
-      pricePerKg: 1.5,
+      pricePerKg: 25,
       isActive: true,
     },
     {
@@ -112,7 +112,7 @@ async function seed() {
         'Office printer paper',
         'Paperboard packaging',
       ],
-      pricePerKg: 1.0,
+      pricePerKg: 15,
       isActive: true,
     },
     {
@@ -126,7 +126,7 @@ async function seed() {
         'Food & jam jars',
         'Cosmetic glass containers',
       ],
-      pricePerKg: 1.25,
+      pricePerKg: 20,
       isActive: true,
     },
     {
@@ -141,7 +141,7 @@ async function seed() {
         'Copper & brass scrap',
         'Small steel fixtures',
       ],
-      pricePerKg: 2.5,
+      pricePerKg: 45,
       isActive: true,
     },
     {
@@ -156,7 +156,7 @@ async function seed() {
         'Keyboards & monitors',
         'Small home appliances',
       ],
-      pricePerKg: 3.5,
+      pricePerKg: 80,
       isActive: true,
     },
     {
@@ -170,7 +170,7 @@ async function seed() {
         'Coffee grounds & tea leaves',
         'Garden leaves & grass clippings',
       ],
-      pricePerKg: 0.75,
+      pricePerKg: 12,
       isActive: true,
     },
   ];

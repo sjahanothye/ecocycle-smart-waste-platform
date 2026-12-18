@@ -113,10 +113,10 @@ export default function AdminDashboardPage() {
     { label: 'Total Collection Requests', value: s?.totalRequests ?? 0, icon: ClipboardList, color: 'bg-slate-100 text-slate-700' },
     { label: 'Pending Requests', value: s?.pendingRequests ?? 0, icon: Clock, color: 'bg-amber-100 text-amber-700' },
     { label: 'Scheduled Pickups', value: s?.scheduledPickups ?? 0, icon: CalendarCheck, color: 'bg-cyan-100 text-cyan-700' },
-    { label: 'Completed Requests', value: s?.completedRequests ?? 0, icon: CheckCircle2, color: 'bg-emerald-100 text-emerald-700' },
+    { label: 'Completed Requests', value: s?.completedRequests ?? 0, icon: CheckCircle2, color: 'bg-indigo-100 text-indigo-700' },
     { label: 'Total Waste Collected', value: `${s?.totalWasteCollectedKg ?? 0} kg`, icon: Scale, color: 'bg-teal-100 text-teal-700' },
     { label: 'Total Recycled Waste', value: `${s?.totalRecycledWasteKg ?? 0} kg`, icon: Recycle, color: 'bg-green-100 text-green-700' },
-    { label: 'Total Revenue', value: formatCurrency(s?.totalRevenue ?? 0), icon: DollarSign, color: 'bg-emerald-100 text-emerald-800' },
+    { label: 'Total Revenue', value: formatCurrency(s?.totalRevenue ?? 0), icon: DollarSign, color: 'bg-indigo-100 text-indigo-800' },
   ];
 
   const c = data?.charts;
@@ -175,7 +175,7 @@ export default function AdminDashboardPage() {
                   <Tooltip />
                   <Legend />
                   <Bar dataKey="requests" name="Total" fill="#0284c7" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="completed" name="Completed" fill="#15803d" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="completed" name="Completed" fill="#4f46e5" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             ) : (
@@ -188,7 +188,7 @@ export default function AdminDashboardPage() {
 
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
           <h3 className="text-base font-bold text-slate-900">
-            Monthly Revenue ($)
+            Monthly Revenue (৳)
           </h3>
           <div className="mt-4 h-72 w-full">
             {c?.monthlyRevenue?.length ? (
@@ -202,8 +202,8 @@ export default function AdminDashboardPage() {
                   <Line
                     type="monotone"
                     dataKey="revenue"
-                    name="Revenue ($)"
-                    stroke="#15803d"
+                    name="Revenue (৳)"
+                    stroke="#4f46e5"
                     strokeWidth={3}
                     dot={{ r: 4 }}
                   />
@@ -349,7 +349,7 @@ export default function AdminDashboardPage() {
                       <td className="px-4 py-2.5 text-slate-700">
                         {row.totalCollectedKg} kg
                       </td>
-                      <td className="px-4 py-2.5 text-right font-semibold text-emerald-700">
+                      <td className="px-4 py-2.5 text-right font-semibold text-indigo-700">
                         {formatCurrency(row.totalRevenue)}
                       </td>
                     </tr>
@@ -390,7 +390,7 @@ export default function AdminDashboardPage() {
                       <td className="px-4 py-2.5 text-slate-600">
                         {row.batchesCount}
                       </td>
-                      <td className="px-4 py-2.5 font-semibold text-emerald-700">
+                      <td className="px-4 py-2.5 font-semibold text-indigo-700">
                         {row.recyclableKg} kg
                       </td>
                       <td className="px-4 py-2.5 text-right text-slate-600">

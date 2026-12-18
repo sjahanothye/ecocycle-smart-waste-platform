@@ -40,7 +40,7 @@ const DEMO_ACCOUNTS = [
     password: 'Customer@123456',
     icon: UserCheck,
     badgeClass:
-      'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300',
+      'bg-indigo-100 text-indigo-800 dark:bg-indigo-950/60 dark:text-indigo-300',
   },
   {
     role: 'Operator',
@@ -150,17 +150,17 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-emerald-50 via-white to-teal-50 px-4 py-12 dark:from-slate-950 dark:via-slate-950 dark:to-emerald-950/30">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-teal-50 px-4 py-12 dark:from-slate-950 dark:via-slate-950 dark:to-indigo-950/30">
       <div className="absolute right-4 top-4">
         <ThemeToggle />
       </div>
 
       <Link href="/" className="mb-6 flex items-center gap-2.5">
-        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-700 text-white shadow-sm">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-700 text-white shadow-sm">
           <Leaf className="h-5 w-5" />
         </div>
         <span className="text-2xl font-bold text-slate-900 dark:text-white">
-          Eco<span className="text-emerald-700 dark:text-emerald-400">Cycle</span>
+          Eco<span className="text-indigo-700 dark:text-indigo-400">Cycle</span>
         </span>
       </Link>
 
@@ -183,7 +183,7 @@ export default function LoginPage() {
                 type="email"
                 {...register('email')}
                 placeholder="you@example.com"
-                className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-3 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-3 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
               />
             </div>
             {errors.email && (
@@ -201,7 +201,7 @@ export default function LoginPage() {
                 type={showPassword ? 'text' : 'password'}
                 {...register('password')}
                 placeholder="••••••••"
-                className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-10 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-10 text-sm text-slate-800 focus:border-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-600/20"
               />
               <button
                 type="button"
@@ -226,7 +226,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={submitting || Boolean(demoLoadingRole)}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 disabled:opacity-50"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-800 disabled:opacity-50"
           >
             {submitting ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -275,9 +275,9 @@ export default function LoginPage() {
         </button>
 
         {/* PizzaHub / Programming Hero Style Demo Credentials */}
-        <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-900/60 dark:bg-emerald-950/30">
+        <div className="mt-6 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-4 dark:border-indigo-900/60 dark:bg-indigo-950/30">
           <div className="flex items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-emerald-900 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-indigo-900 dark:text-indigo-300">
               <KeyRound className="h-3.5 w-3.5" />
               Demo Credentials (1-Click Login)
             </span>
@@ -290,7 +290,7 @@ export default function LoginPage() {
               return (
                 <div
                   key={acc.role}
-                  className="flex flex-col justify-between gap-2 rounded-xl border border-emerald-200/80 bg-white p-2.5 shadow-2xs sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-950"
+                  className="flex flex-col justify-between gap-2 rounded-xl border border-indigo-200/80 bg-white p-2.5 shadow-2xs sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-950"
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
@@ -326,7 +326,7 @@ export default function LoginPage() {
                       onClick={() =>
                         handleDemoLogin(acc.role, acc.email, acc.password, true)
                       }
-                      className="inline-flex items-center gap-1 rounded-lg bg-emerald-700 px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-emerald-800 disabled:opacity-50"
+                      className="inline-flex items-center gap-1 rounded-lg bg-indigo-700 px-2.5 py-1.5 text-[11px] font-semibold text-white transition hover:bg-indigo-800 disabled:opacity-50"
                     >
                       {isBusy && <Loader2 className="h-3 w-3 animate-spin" />}
                       Login
@@ -342,7 +342,7 @@ export default function LoginPage() {
           Don&apos;t have an account?{' '}
           <Link
             href="/register"
-            className="font-semibold text-emerald-700 hover:underline"
+            className="font-semibold text-indigo-700 hover:underline"
           >
             Create Customer Account
           </Link>

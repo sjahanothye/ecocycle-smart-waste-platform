@@ -222,7 +222,7 @@ export default function OperatorRequestManagePage() {
         {request.status === 'PAID' && (
           <Link
             href="/operator/recycling"
-            className="rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
+            className="rounded-xl bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800"
           >
             Go to Waste Sorting & Recycling →
           </Link>
@@ -237,7 +237,7 @@ export default function OperatorRequestManagePage() {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-            <User className="h-4 w-4 text-emerald-700" />
+            <User className="h-4 w-4 text-indigo-700" />
             Customer & Pickup Information
           </div>
           <dl className="mt-3 space-y-2 text-sm">
@@ -253,7 +253,7 @@ export default function OperatorRequestManagePage() {
               )}
             </div>
             <div className="flex items-start gap-2 pt-1">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
               <div>
                 <p className="font-medium text-slate-800">
                   {request.pickupAddress}
@@ -272,7 +272,7 @@ export default function OperatorRequestManagePage() {
         {/* Step 2: Confirm Pickup Schedule */}
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
           <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
-            <CalendarCheck className="h-4 w-4 text-emerald-700" />
+            <CalendarCheck className="h-4 w-4 text-indigo-700" />
             Step 2: Confirm Pickup Schedule
           </div>
           <form onSubmit={handleConfirmSchedule} className="mt-4 space-y-4">
@@ -335,7 +335,7 @@ export default function OperatorRequestManagePage() {
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div className="flex items-center gap-2">
-            <Scale className="h-5 w-5 text-emerald-700" />
+            <Scale className="h-5 w-5 text-indigo-700" />
             <div>
               <h3 className="text-base font-bold text-slate-900">
                 Step 3: Record Actual Collected Waste & Final Fee
@@ -346,11 +346,11 @@ export default function OperatorRequestManagePage() {
               </p>
             </div>
           </div>
-          <div className="rounded-xl bg-emerald-50 px-4 py-2 text-right">
-            <p className="text-[11px] font-medium text-emerald-700">
+          <div className="rounded-xl bg-indigo-50 px-4 py-2 text-right">
+            <p className="text-[11px] font-medium text-indigo-700">
               Calculated Final Fee
             </p>
-            <p className="text-lg font-extrabold text-emerald-900">
+            <p className="text-lg font-extrabold text-indigo-900">
               {formatCurrency(
                 request.finalTotalFee !== undefined && !canCollect
                   ? request.finalTotalFee
@@ -474,7 +474,7 @@ export default function OperatorRequestManagePage() {
                 type="button"
                 disabled={confirmingFee}
                 onClick={handleConfirmFinalFee}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
               >
                 {confirmingFee ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

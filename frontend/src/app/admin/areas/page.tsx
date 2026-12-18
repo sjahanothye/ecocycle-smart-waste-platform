@@ -123,7 +123,7 @@ export default function AdminAreasPage() {
         <button
           type="button"
           onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
+          className="inline-flex items-center gap-2 rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-800"
         >
           <Plus className="h-4 w-4" />
           Add Service Area
@@ -159,7 +159,7 @@ export default function AdminAreasPage() {
                       <span
                         className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                           area.isActive
-                            ? 'bg-emerald-100 text-emerald-800'
+                            ? 'bg-indigo-100 text-indigo-800'
                             : 'bg-slate-200 text-slate-600'
                         }`}
                       >
@@ -242,7 +242,7 @@ export default function AdminAreasPage() {
               type="checkbox"
               checked={isActive}
               onChange={(e) => setIsActive(e.target.checked)}
-              className="h-4 w-4 rounded text-emerald-700"
+              className="h-4 w-4 rounded text-indigo-700"
             />
             Active Service Area
           </label>
@@ -258,7 +258,7 @@ export default function AdminAreasPage() {
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-xl bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800 disabled:opacity-50"
             >
               {saving && <Loader2 className="h-4 w-4 animate-spin" />}
               {editing ? 'Save Changes' : 'Create Area'}

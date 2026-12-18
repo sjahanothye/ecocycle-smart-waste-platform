@@ -91,16 +91,16 @@ export function EcoChatbot() {
   return (
     <div className="fixed bottom-5 right-5 z-50">
       {open ? (
-        <div className="flex h-[500px] w-[350px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-2xl sm:w-[390px]">
+        <div className="flex h-[500px] w-[350px] max-w-[calc(100vw-2.5rem)] flex-col overflow-hidden rounded-2xl border border-indigo-200 bg-white shadow-2xl sm:w-[390px]">
           {/* Header */}
-          <div className="flex items-center justify-between bg-emerald-700 px-4 py-3 text-white">
+          <div className="flex items-center justify-between bg-indigo-700 px-4 py-3 text-white">
             <div className="flex items-center gap-2.5">
               <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-white/15">
                 <Bot className="h-5 w-5" />
               </div>
               <div>
                 <h4 className="text-sm font-semibold">EcoCycle AI Assistant</h4>
-                <p className="text-[11px] text-emerald-100">
+                <p className="text-[11px] text-indigo-100">
                   Waste & Recycling Guide
                 </p>
               </div>
@@ -108,7 +108,7 @@ export function EcoChatbot() {
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="rounded-lg p-1 text-emerald-100 transition hover:bg-white/15 hover:text-white"
+              className="rounded-lg p-1 text-indigo-100 transition hover:bg-white/15 hover:text-white"
               aria-label="Close AI Chatbot"
             >
               <X className="h-5 w-5" />
@@ -130,7 +130,7 @@ export function EcoChatbot() {
                 <div
                   className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-wrap ${
                     msg.role === 'user'
-                      ? 'rounded-br-sm bg-emerald-700 text-white'
+                      ? 'rounded-br-sm bg-indigo-700 text-white'
                       : 'rounded-bl-sm border border-slate-200 bg-white text-slate-800 shadow-xs'
                   }`}
                 >
@@ -142,7 +142,7 @@ export function EcoChatbot() {
             {loading && (
               <div className="flex justify-start">
                 <div className="inline-flex items-center gap-2 rounded-2xl rounded-bl-sm border border-slate-200 bg-white px-3.5 py-2.5 text-xs text-slate-500">
-                  <Loader2 className="h-3.5 w-3.5 animate-spin text-emerald-600" />
+                  <Loader2 className="h-3.5 w-3.5 animate-spin text-indigo-600" />
                   Thinking...
                 </div>
               </div>
@@ -157,7 +157,7 @@ export function EcoChatbot() {
             {messages.length === 1 && !loading && (
               <div className="space-y-1.5 pt-1">
                 <p className="flex items-center gap-1 text-[11px] font-medium text-slate-500">
-                  <Sparkles className="h-3 w-3 text-emerald-600" />
+                  <Sparkles className="h-3 w-3 text-indigo-600" />
                   Try asking:
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -166,7 +166,7 @@ export function EcoChatbot() {
                       key={p}
                       type="button"
                       onClick={() => sendMessage(p)}
-                      className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-800 transition hover:bg-emerald-100"
+                      className="rounded-full border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-[11px] font-medium text-indigo-800 transition hover:bg-indigo-100"
                     >
                       {p}
                     </button>
@@ -190,12 +190,12 @@ export function EcoChatbot() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about recycling or categories..."
               disabled={loading}
-              className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 focus:outline-none"
+              className="flex-1 rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 placeholder:text-slate-400 focus:border-indigo-600 focus:outline-none"
             />
             <button
               type="submit"
               disabled={loading || !input.trim()}
-              className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-700 text-white transition hover:bg-emerald-800 disabled:opacity-50"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-700 text-white transition hover:bg-indigo-800 disabled:opacity-50"
               aria-label="Send message"
             >
               <Send className="h-4 w-4" />
@@ -206,7 +206,7 @@ export function EcoChatbot() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="group flex items-center gap-2.5 rounded-full bg-emerald-700 px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:scale-105 hover:bg-emerald-800"
+          className="group flex items-center gap-2.5 rounded-full bg-indigo-700 px-4 py-3 text-sm font-semibold text-white shadow-lg transition hover:scale-105 hover:bg-indigo-800"
         >
           <MessageSquare className="h-5 w-5" />
           <span className="hidden sm:inline">EcoCycle AI</span>

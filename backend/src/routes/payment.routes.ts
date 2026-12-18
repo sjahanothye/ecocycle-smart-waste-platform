@@ -67,7 +67,7 @@ async function finalizePaidSession(params: {
         requestNumber: updatedRequest.requestNumber,
         customerId: updatedRequest.customerId,
         amount: amountPaidDollars,
-        currency: 'usd',
+        currency: 'bdt',
         paymentMethod: 'stripe',
         transactionId: transactionId || sessionId,
         status: 'PAID',
@@ -82,14 +82,14 @@ async function finalizePaidSession(params: {
     createNotification({
       userId: updatedRequest.customerId,
       title: 'Payment Verified & Completed',
-      message: `Payment of $${amountPaidDollars.toFixed(2)} for ${updatedRequest.requestNumber} succeeded.`,
+      message: `Payment of ৳${amountPaidDollars.toFixed(2)} for ${updatedRequest.requestNumber} succeeded.`,
       type: 'PAYMENT_COMPLETED',
       relatedRequestId: updatedRequest._id,
       relatedRequestNumber: updatedRequest.requestNumber,
     }),
     notifyAllAdmins({
       title: 'Payment Received',
-      message: `Customer paid $${amountPaidDollars.toFixed(2)} for request ${updatedRequest.requestNumber}.`,
+      message: `Customer paid ৳${amountPaidDollars.toFixed(2)} for request ${updatedRequest.requestNumber}.`,
       type: 'PAYMENT_COMPLETED',
       relatedRequestId: updatedRequest._id,
       relatedRequestNumber: updatedRequest.requestNumber,
@@ -226,7 +226,8 @@ router.post(
     }
 
     const stripe = getStripe();
-    const amountCents = Math.max(50, Math.round(finalAmount * 100));
+    // Stripe requires a minimum equivalent to ~$0.50 USD (~65 BDT)
+    const amountPoisha = Math.max(6500, Math.round(finalAmount * 100));
 
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
@@ -236,8 +237,8 @@ router.post(
       line_items: [
         {
           price_data: {
-            currency: 'usd',
-            unit_amount: amountCents,
+            currency: 'bdt',
+            unit_amount: amountPoisha,
             product_data: {
               name: `Waste Collection Fee - ${request.requestNumber}`,
               description: `Collection across ${request.items
@@ -262,7 +263,7 @@ router.post(
       requestNumber: request.requestNumber,
       customerId,
       amount: finalAmount,
-      currency: 'usd',
+      currency: 'bdt',
       paymentMethod: 'stripe',
       stripeSessionId: session.id,
       status: 'PENDING',

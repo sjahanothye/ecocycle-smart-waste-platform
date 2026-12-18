@@ -31,7 +31,7 @@ export default function ServicesPage() {
     <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <span className="inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3.5 py-1 text-xs font-semibold text-emerald-800">
+          <span className="inline-flex items-center gap-2 rounded-full bg-indigo-100 px-3.5 py-1 text-xs font-semibold text-indigo-800">
             <Truck className="h-3.5 w-3.5" />
             Our Collection Services
           </span>
@@ -46,7 +46,7 @@ export default function ServicesPage() {
         </div>
         <Link
           href={pickupHref}
-          className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800"
+          className="inline-flex items-center gap-2 rounded-xl bg-indigo-700 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-800"
         >
           Request Pickup
           <ArrowRight className="h-4 w-4" />
@@ -83,7 +83,7 @@ export default function ServicesPage() {
                   alt={cat.name}
                   className="h-full w-full object-cover"
                 />
-                <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-emerald-700 px-3 py-1 text-xs font-semibold text-white">
+                <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-indigo-700 px-3 py-1 text-xs font-semibold text-white">
                   <Recycle className="h-3.5 w-3.5" />
                   {formatCurrency(cat.pricePerKg)}/kg
                 </div>
@@ -100,7 +100,7 @@ export default function ServicesPage() {
                         key={item}
                         className="flex items-center gap-2 text-xs text-slate-600"
                       >
-                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                        <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
                         {item}
                       </li>
                     ))}
@@ -109,7 +109,7 @@ export default function ServicesPage() {
                 <div className="mt-6 pt-2">
                   <Link
                     href={pickupHref}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-700 hover:text-white"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-800 transition hover:bg-indigo-700 hover:text-white"
                   >
                     Request Pickup
                     <ArrowRight className="h-4 w-4" />

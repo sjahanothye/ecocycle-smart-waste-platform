@@ -125,7 +125,7 @@ export default function HomePage() {
   return (
     <div className="overflow-x-hidden">
       {/* SECTION 1: HERO */}
-      <section className="relative bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-900 text-white">
+      <section className="relative bg-gradient-to-br from-slate-950 via-indigo-950 to-cyan-950 text-white">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -133,15 +133,15 @@ export default function HomePage() {
             transition={{ duration: 0.5 }}
             className="space-y-6"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-3.5 py-1.5 text-xs font-semibold text-emerald-200">
+            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/15 px-3.5 py-1.5 text-xs font-semibold text-cyan-200">
               <Sparkles className="h-3.5 w-3.5" />
               Smart Waste Collection & Recycling Platform
             </span>
             <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
               Turn Everyday Waste Into{' '}
-              <span className="text-emerald-300">Measurable Impact</span>
+              <span className="text-cyan-300">Measurable Impact</span>
             </h1>
-            <p className="max-w-xl text-base leading-relaxed text-emerald-100/90 sm:text-lg">
+            <p className="max-w-xl text-base leading-relaxed text-indigo-100/90 sm:text-lg">
               Request doorstep waste pickups in minutes, get accurate per-kg
               weighing by verified operators, pay transparently, and track how
               much of your waste gets recycled.
@@ -149,7 +149,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href={pickupHref}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-emerald-400"
+                className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-cyan-300"
               >
                 Request Waste Pickup
                 <ArrowRight className="h-4 w-4" />
@@ -163,22 +163,22 @@ export default function HomePage() {
             </div>
             <div className="grid grid-cols-3 gap-4 border-t border-white/15 pt-6">
               <div>
-                <p className="text-2xl font-extrabold text-emerald-300">
+                <p className="text-2xl font-extrabold text-cyan-300">
                   {stats?.activeCategories ?? categories.length}
                 </p>
-                <p className="text-xs text-emerald-100/80">Active Categories</p>
+                <p className="text-xs text-indigo-100/80">Active Categories</p>
               </div>
               <div>
-                <p className="text-2xl font-extrabold text-emerald-300">
+                <p className="text-2xl font-extrabold text-cyan-300">
                   {stats?.activeAreas ?? areas.length}
                 </p>
-                <p className="text-xs text-emerald-100/80">Service Areas</p>
+                <p className="text-xs text-indigo-100/80">Service Areas</p>
               </div>
               <div>
-                <p className="text-2xl font-extrabold text-emerald-300">
+                <p className="text-2xl font-extrabold text-cyan-300">
                   {stats?.totalRecycledKg ?? 0} kg
                 </p>
-                <p className="text-xs text-emerald-100/80">Waste Recycled</p>
+                <p className="text-xs text-indigo-100/80">Waste Recycled</p>
               </div>
             </div>
           </motion.div>
@@ -204,7 +204,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
+            <p className="text-xs font-bold uppercase tracking-widest text-indigo-700">
               What We Collect
             </p>
             <h2 className="mt-1 text-3xl font-extrabold text-slate-900">
@@ -217,7 +217,7 @@ export default function HomePage() {
           </div>
           <Link
             href="/waste-categories"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:underline"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-indigo-700 hover:underline"
           >
             View All Categories <ArrowRight className="h-4 w-4" />
           </Link>
@@ -254,7 +254,7 @@ export default function HomePage() {
                     alt={cat.name}
                     className="h-full w-full object-cover"
                   />
-                  <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-emerald-800 shadow-xs">
+                  <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-indigo-800 shadow-xs">
                     {formatCurrency(cat.pricePerKg)} / kg
                   </span>
                 </div>
@@ -269,13 +269,13 @@ export default function HomePage() {
                     <button
                       type="button"
                       onClick={() => setSelectedCategory(cat)}
-                      className="text-sm font-semibold text-emerald-700 hover:underline"
+                      className="text-sm font-semibold text-indigo-700 hover:underline"
                     >
                       Learn More
                     </button>
                     <Link
                       href={pickupHref}
-                      className="rounded-xl bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100"
+                      className="rounded-xl bg-indigo-50 px-3.5 py-2 text-xs font-semibold text-indigo-800 transition hover:bg-indigo-100"
                     >
                       Request Pickup
                     </Link>
@@ -288,10 +288,10 @@ export default function HomePage() {
       </section>
 
       {/* SECTION 3: WHY CHOOSE US */}
-      <section className="border-y border-emerald-100 bg-emerald-50/50 py-20">
+      <section className="border-y border-indigo-100 bg-indigo-50/50 py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
+            <p className="text-xs font-bold uppercase tracking-widest text-indigo-700">
               Platform Benefits
             </p>
             <h2 className="mt-1 text-3xl font-extrabold text-slate-900">
@@ -330,9 +330,9 @@ export default function HomePage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-2xl border border-emerald-100 bg-white p-6 shadow-xs"
+                  className="rounded-2xl border border-indigo-100 bg-white p-6 shadow-xs"
                 >
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-4 text-base font-bold text-slate-900">
@@ -351,7 +351,7 @@ export default function HomePage() {
       {/* SECTION 4: HOW IT WORKS (5 STEPS) */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
+          <p className="text-xs font-bold uppercase tracking-widest text-indigo-700">
             Simple 5-Step Process
           </p>
           <h2 className="mt-1 text-3xl font-extrabold text-slate-900">
@@ -372,10 +372,10 @@ export default function HomePage() {
                 className="relative flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-extrabold text-emerald-700">
+                  <span className="text-xs font-extrabold text-indigo-700">
                     STEP {s.step}
                   </span>
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
                     <Icon className="h-4 w-4" />
                   </div>
                 </div>
@@ -402,7 +402,7 @@ export default function HomePage() {
             />
           </div>
           <div className="space-y-5">
-            <span className="inline-flex items-center gap-2 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
+            <span className="inline-flex items-center gap-2 rounded-full bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-300">
               <Leaf className="h-3.5 w-3.5" />
               Recycling Awareness
             </span>
@@ -422,7 +422,7 @@ export default function HomePage() {
                 'Separate e-waste and batteries so toxic heavy metals never enter soil.',
               ].map((tip) => (
                 <li key={tip} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
                   <span>{tip}</span>
                 </li>
               ))}
@@ -433,10 +433,10 @@ export default function HomePage() {
 
       {/* SECTION 6A (ADDITIONAL SECTION 1): ACTIVE COVERAGE AREAS */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-emerald-100 bg-white p-8 shadow-sm sm:p-10">
+        <div className="rounded-3xl border border-indigo-100 bg-white p-8 shadow-sm sm:p-10">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
             <div>
-              <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
+              <p className="text-xs font-bold uppercase tracking-widest text-indigo-700">
                 Service Coverage
               </p>
               <h2 className="mt-1 text-2xl font-extrabold text-slate-900 sm:text-3xl">
@@ -448,7 +448,7 @@ export default function HomePage() {
             </div>
             <Link
               href={pickupHref}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800"
+              className="inline-flex items-center gap-2 rounded-xl bg-indigo-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-800"
             >
               Schedule Pickup
               <ArrowRight className="h-4 w-4" />
@@ -461,7 +461,7 @@ export default function HomePage() {
                 key={area._id}
                 className="flex items-start gap-3 rounded-2xl border border-slate-200 bg-slate-50/60 p-4"
               >
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700">
                   <MapPin className="h-4 w-4" />
                 </div>
                 <div>
@@ -481,7 +481,7 @@ export default function HomePage() {
       {/* SECTION 6B (ADDITIONAL SECTION 2): FAQ & FINAL CTA */}
       <section className="mx-auto max-w-4xl px-4 pb-20 sm:px-6 lg:px-8">
         <div className="text-center">
-          <p className="text-xs font-bold uppercase tracking-widest text-emerald-700">
+          <p className="text-xs font-bold uppercase tracking-widest text-indigo-700">
             Common Questions
           </p>
           <h2 className="mt-1 text-3xl font-extrabold text-slate-900">
@@ -552,7 +552,7 @@ export default function HomePage() {
                       key={ex}
                       className="flex items-center gap-2 text-xs text-slate-700"
                     >
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
                       {ex}
                     </li>
                   ))}
@@ -569,7 +569,7 @@ export default function HomePage() {
               </button>
               <Link
                 href={pickupHref}
-                className="rounded-xl bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
+                className="rounded-xl bg-indigo-700 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-800"
               >
                 Request Pickup
               </Link>

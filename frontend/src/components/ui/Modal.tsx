@@ -90,7 +90,7 @@ export function ConfirmDialog({
             'mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-full',
             variant === 'danger'
               ? 'bg-red-100 text-red-600'
-              : 'bg-emerald-100 text-emerald-700'
+              : 'bg-indigo-100 text-indigo-700'
           )}
         >
           <AlertTriangle className="h-5 w-5" />
@@ -114,7 +114,7 @@ export function ConfirmDialog({
             'inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold text-white transition disabled:opacity-50',
             variant === 'danger'
               ? 'bg-red-600 hover:bg-red-700'
-              : 'bg-emerald-700 hover:bg-emerald-800'
+              : 'bg-indigo-700 hover:bg-indigo-800'
           )}
         >
           {loading && <Loader2 className="h-4 w-4 animate-spin" />}

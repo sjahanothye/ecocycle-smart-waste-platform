@@ -25,11 +25,11 @@ export function Footer() {
           {/* Brand & Description */}
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-600 text-white">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-600 text-white">
                 <Leaf className="h-5 w-5" />
               </div>
               <span className="text-xl font-bold text-white">
-                Eco<span className="text-emerald-400">Cycle</span>
+                Eco<span className="text-indigo-400">Cycle</span>
               </span>
             </Link>
             <p className="text-sm leading-relaxed text-slate-400">
@@ -43,7 +43,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Facebook"
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-slate-300 transition hover:bg-emerald-600 hover:text-white"
+                className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-slate-300 transition hover:bg-indigo-600 hover:text-white"
               >
                 <Facebook className="h-4 w-4" />
               </a>
@@ -53,7 +53,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="X"
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-slate-300 transition hover:bg-emerald-600 hover:text-white"
+                className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-slate-300 transition hover:bg-indigo-600 hover:text-white"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -68,7 +68,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-slate-300 transition hover:bg-emerald-600 hover:text-white"
+                className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-slate-300 transition hover:bg-indigo-600 hover:text-white"
               >
                 <Linkedin className="h-4 w-4" />
               </a>
@@ -77,7 +77,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
-                className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-slate-300 transition hover:bg-emerald-600 hover:text-white"
+                className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-slate-300 transition hover:bg-indigo-600 hover:text-white"
               >
                 <Instagram className="h-4 w-4" />
               </a>
@@ -91,19 +91,19 @@ export function Footer() {
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm">
               <li>
-                <Link href="/" className="transition hover:text-emerald-400">
+                <Link href="/" className="transition hover:text-indigo-400">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="transition hover:text-emerald-400">
+                <Link href="/about" className="transition hover:text-indigo-400">
                   About Us
                 </Link>
               </li>
               <li>
                 <Link
                   href="/services"
-                  className="transition hover:text-emerald-400"
+                  className="transition hover:text-indigo-400"
                 >
                   Our Services
                 </Link>
@@ -111,13 +111,13 @@ export function Footer() {
               <li>
                 <Link
                   href="/waste-categories"
-                  className="transition hover:text-emerald-400"
+                  className="transition hover:text-indigo-400"
                 >
                   Waste Categories
                 </Link>
               </li>
               <li>
-                <Link href="/login" className="transition hover:text-emerald-400">
+                <Link href="/login" className="transition hover:text-indigo-400">
                   Login / Request Pickup
                 </Link>
               </li>
@@ -135,7 +135,7 @@ export function Footer() {
                   <li key={cat._id}>
                     <Link
                       href="/waste-categories"
-                      className="transition hover:text-emerald-400"
+                      className="transition hover:text-indigo-400"
                     >
                       {cat.name}
                     </Link>
@@ -145,7 +145,7 @@ export function Footer() {
                 <li>
                   <Link
                     href="/waste-categories"
-                    className="transition hover:text-emerald-400"
+                    className="transition hover:text-indigo-400"
                   >
                     Browse All Categories
                   </Link>
@@ -161,23 +161,23 @@ export function Footer() {
             </h4>
             <ul className="mt-4 space-y-3 text-sm text-slate-400">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
                 <span>Green Innovation Hub, Road 12, Dhaka 1212</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-emerald-400" />
+                <Mail className="h-4 w-4 shrink-0 text-indigo-400" />
                 <a
                   href="mailto:support@ecocycle.com"
-                  className="transition hover:text-emerald-400"
+                  className="transition hover:text-indigo-400"
                 >
                   support@ecocycle.com
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-emerald-400" />
+                <Phone className="h-4 w-4 shrink-0 text-indigo-400" />
                 <a
                   href="tel:+8801700000000"
-                  className="transition hover:text-emerald-400"
+                  className="transition hover:text-indigo-400"
                 >
                   +880 1700-000000
                 </a>
@@ -195,11 +195,11 @@ export function Footer() {
           <div className="flex items-center gap-6">
             <Link
               href="/privacy-policy"
-              className="transition hover:text-emerald-400"
+              className="transition hover:text-indigo-400"
             >
               Privacy Policy
             </Link>
-            <Link href="/terms" className="transition hover:text-emerald-400">
+            <Link href="/terms" className="transition hover:text-indigo-400">
               Terms & Conditions
             </Link>
           </div>

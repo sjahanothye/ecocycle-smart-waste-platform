@@ -100,7 +100,7 @@ export default function AdminOperatorDetailsPage() {
                     <td className="px-4 py-3 text-right">
                       <Link
                         href={`/admin/requests/${r._id}`}
-                        className="text-xs font-semibold text-emerald-700 hover:underline"
+                        className="text-xs font-semibold text-indigo-700 hover:underline"
                       >
                         View
                       </Link>

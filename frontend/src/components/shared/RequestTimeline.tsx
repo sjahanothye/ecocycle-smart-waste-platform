@@ -41,9 +41,9 @@ export function RequestTimeline({ status }: { status: RequestStatus }) {
                   className={cn(
                     'flex h-8 w-8 items-center justify-center rounded-full border transition',
                     isCompleted
-                      ? 'border-emerald-600 bg-emerald-600 text-white'
+                      ? 'border-indigo-600 bg-indigo-600 text-white'
                       : 'border-slate-300 bg-white text-slate-400',
-                    isCurrent && 'ring-4 ring-emerald-100'
+                    isCurrent && 'ring-4 ring-indigo-100'
                   )}
                 >
                   {isCompleted ? (
@@ -55,7 +55,7 @@ export function RequestTimeline({ status }: { status: RequestStatus }) {
                 <span
                   className={cn(
                     'mt-1.5 text-[11px] font-medium whitespace-nowrap',
-                    isCompleted ? 'text-emerald-800' : 'text-slate-400'
+                    isCompleted ? 'text-indigo-800' : 'text-slate-400'
                   )}
                 >
                   {step.label}
@@ -65,7 +65,7 @@ export function RequestTimeline({ status }: { status: RequestStatus }) {
                 <div
                   className={cn(
                     'h-0.5 flex-1 rounded-full',
-                    idx < currentIdx ? 'bg-emerald-500' : 'bg-slate-200'
+                    idx < currentIdx ? 'bg-indigo-500' : 'bg-slate-200'
                   )}
                 />
               )}

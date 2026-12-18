@@ -415,7 +415,7 @@ router.patch(
     await createNotification({
       userId: request.customerId,
       title: 'Final Fee Ready for Payment',
-      message: `Final collection fee for ${request.requestNumber} is $${request.finalTotalFee.toFixed(2)}. Please complete payment.`,
+      message: `Final collection fee for ${request.requestNumber} is ৳${request.finalTotalFee.toFixed(2)}. Please complete payment.`,
       type: 'AWAITING_PAYMENT',
       relatedRequestId: request._id,
       relatedRequestNumber: request.requestNumber,

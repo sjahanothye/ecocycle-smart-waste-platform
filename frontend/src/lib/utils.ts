@@ -8,11 +8,10 @@ export function cn(...inputs: ClassValue[]) {
 
 export function formatCurrency(amount: number | undefined | null): string {
   const num = Number(amount || 0);
-  return new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
+  return `৳${num.toLocaleString('en-US', {
     minimumFractionDigits: 2,
-  }).format(num);
+    maximumFractionDigits: 2,
+  })}`;
 }
 
 export function formatDate(dateString?: string | Date): string {

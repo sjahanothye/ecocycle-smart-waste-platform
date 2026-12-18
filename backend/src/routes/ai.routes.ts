@@ -34,7 +34,7 @@ router.post(
       ? categories
           .map(
             (c) =>
-              `- ${c.name} ($${c.pricePerKg}/kg): ${c.description}. Accepted examples: ${
+              `- ${c.name} (৳${c.pricePerKg}/kg): ${c.description}. Accepted examples: ${
                 c.acceptedItems?.length ? c.acceptedItems.join(', ') : 'General items in this category'
               }`
           )
