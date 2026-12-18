@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { NotificationBell } from './NotificationBell';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import {
   cn,
   getDashboardPathByRole,
@@ -91,6 +92,7 @@ export function Navbar() {
 
         {/* Desktop Right Side */}
         <div className="hidden items-center gap-3 md:flex">
+          <ThemeToggle />
           {isLoading ? (
             <div className="h-9 w-36 animate-pulse rounded-xl bg-slate-100" />
           ) : user ? (
@@ -194,6 +196,7 @@ export function Navbar() {
 
         {/* Mobile Controls */}
         <div className="flex items-center gap-2 md:hidden">
+          <ThemeToggle />
           {user && <NotificationBell />}
           <button
             type="button"

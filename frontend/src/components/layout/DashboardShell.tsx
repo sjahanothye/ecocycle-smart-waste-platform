@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { NotificationBell } from './NotificationBell';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { cn, getProfilePathByRole } from '@/lib/utils';
 
 export interface SidebarNavItem {
@@ -162,6 +163,7 @@ export function DashboardShell({
           </div>
 
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             <NotificationBell />
             {user && (
               <Link

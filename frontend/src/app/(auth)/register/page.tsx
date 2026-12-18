@@ -6,12 +6,13 @@ import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Leaf, Loader2, UserPlus, User, Mail, Lock, Phone } from 'lucide-react';
+import { Leaf, Loader2, UserPlus, User, Mail, Lock, Phone, Eye, EyeOff } from 'lucide-react';
 import { toast } from 'sonner';
 import { authClient } from '@/lib/auth-client';
 import { useAuth } from '@/context/AuthContext';
 import { clearCachedToken } from '@/lib/api';
 import { getDashboardPathByRole } from '@/lib/utils';
+import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 const registerSchema = z.object({
   name: z.string().trim().min(2, 'Full name must be at least 2 characters'),
@@ -26,6 +27,7 @@ export default function RegisterPage() {
   const router = useRouter();
   const { user, isLoading, refreshUser } = useAuth();
   const [submitting, setSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const {
     register,
@@ -81,7 +83,10 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-emerald-50 via-white to-teal-50 px-4 py-12">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-emerald-50 via-white to-teal-50 px-4 py-12 dark:from-slate-950 dark:via-slate-950 dark:to-emerald-950/30">
+      <div className="absolute right-4 top-4">
+        <ThemeToggle />
+      </div>
       <Link href="/" className="mb-6 flex items-center gap-2.5">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-700 text-white shadow-sm">
           <Leaf className="h-5 w-5" />
@@ -163,11 +168,23 @@ export default function RegisterPage() {
             <div className="relative mt-1">
               <Lock className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <input
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 {...register('password')}
                 placeholder="Minimum 8 characters"
-                className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-3 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                className="w-full rounded-xl border border-slate-200 py-2 pl-10 pr-10 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                className="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+              >
+                {showPassword ? (
+                  <EyeOff className="h-4 w-4" />
+                ) : (
+                  <Eye className="h-4 w-4" />
+                )}
+              </button>
             </div>
             {errors.password && (
               <p className="mt-1 text-xs text-red-600">

@@ -196,24 +196,6 @@ export default function HomePage() {
                 className="h-[340px] w-full rounded-2xl object-cover sm:h-[420px]"
               />
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-3 sm:absolute sm:-bottom-5 sm:left-6 sm:right-6 sm:mt-0">
-              <div className="rounded-2xl border border-emerald-100 bg-white p-4 text-slate-900 shadow-xl">
-                <p className="text-xs font-medium text-slate-500">
-                  Transparent Pricing
-                </p>
-                <p className="mt-0.5 text-sm font-bold text-emerald-800">
-                  Exact Actual-Weight Billing
-                </p>
-              </div>
-              <div className="rounded-2xl border border-emerald-100 bg-white p-4 text-slate-900 shadow-xl">
-                <p className="text-xs font-medium text-slate-500">
-                  AI Recycling Guide
-                </p>
-                <p className="mt-0.5 text-sm font-bold text-emerald-800">
-                  Powered by Gemini AI
-                </p>
-              </div>
-            </div>
           </motion.div>
         </div>
       </section>
