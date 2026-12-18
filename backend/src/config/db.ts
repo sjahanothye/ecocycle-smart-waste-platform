@@ -1,6 +1,12 @@
+import dns from 'node:dns';
 import mongoose from 'mongoose';
 import { MongoClient } from 'mongodb';
 import { env } from './env.js';
+
+// Work around Windows local DNS resolvers rejecting MongoDB Atlas SRV lookups
+if (process.platform === 'win32' && env.mongodbUri.startsWith('mongodb+srv://')) {
+  dns.setServers(['8.8.8.8', '1.1.1.1']);
+}
 
 let mongoClient: MongoClient | null = null;
 let mongoClientPromise: Promise<MongoClient> | null = null;
