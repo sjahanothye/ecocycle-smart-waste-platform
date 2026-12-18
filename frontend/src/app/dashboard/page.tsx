@@ -176,7 +176,7 @@ export default function CustomerOverviewPage() {
                     <XAxis dataKey="name" fontSize={10} />
                     <YAxis fontSize={11} allowDecimals={false} />
                     <Tooltip />
-                    <Bar dataKey="count" fill="#4f46e5" radius={[6, 6, 0, 0]} />
+                    <Bar dataKey="count" fill="#7A6798" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

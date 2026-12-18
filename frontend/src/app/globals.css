@@ -2,24 +2,38 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --color-indigo-50: #f6f4f9;
+  --color-indigo-100: #ece8f3;
+  --color-indigo-200: #d9d1e7;
+  --color-indigo-300: #bfb1d5;
+  --color-indigo-400: #9f8cba;
+  --color-indigo-500: #8a77a8;
+  --color-indigo-600: #7a6798;
+  --color-indigo-700: #7a6798;
+  --color-indigo-800: #63527e;
+  --color-indigo-900: #4c3e63;
+  --color-indigo-950: #2f2540;
+}
+
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
-  --primary: #4338ca;
+  --background: #faf9fc;
+  --foreground: #1e1729;
+  --primary: #7a6798;
   --primary-foreground: #ffffff;
-  --secondary: #eef2ff;
+  --secondary: #f6f4f9;
   --muted: #f1f5f9;
-  --border: #e2e8f0;
+  --border: #e5e0ee;
 }
 
 html.dark {
-  --background: #020617;
-  --foreground: #f1f5f9;
-  --primary: #6366f1;
+  --background: #0b0912;
+  --foreground: #f4f1f9;
+  --primary: #9f8cba;
   --primary-foreground: #ffffff;
-  --secondary: #1e1b4b;
-  --muted: #1e293b;
-  --border: #1e293b;
+  --secondary: #2f2540;
+  --muted: #1c1629;
+  --border: #2a2238;
   color-scheme: dark;
 }
 
@@ -55,13 +69,14 @@ html.dark .bg-white\/95 {
 }
 
 html.dark .bg-indigo-50 {
-  background-color: rgba(49, 46, 129, 0.45);
+  background-color: rgba(122, 103, 152, 0.24);
 }
 
+html.dark .bg-indigo-50\/40,
 html.dark .bg-indigo-50\/50,
 html.dark .bg-indigo-50\/60,
 html.dark .bg-indigo-50\/70 {
-  background-color: rgba(49, 46, 129, 0.28);
+  background-color: rgba(122, 103, 152, 0.16);
 }
 
 html.dark .border-slate-200 {
@@ -74,7 +89,7 @@ html.dark .border-slate-100 {
 
 html.dark .border-indigo-100,
 html.dark .border-indigo-200 {
-  border-color: rgba(99, 102, 241, 0.3);
+  border-color: rgba(159, 140, 186, 0.3);
 }
 
 html.dark .divide-slate-100 > :not(:last-child) {
@@ -104,11 +119,11 @@ html.dark .text-slate-500 {
 html.dark .text-indigo-950,
 html.dark .text-indigo-900,
 html.dark .text-indigo-800 {
-  color: #a5b4fc;
+  color: #d9d1e7;
 }
 
 html.dark .text-indigo-700 {
-  color: #818cf8;
+  color: #bfb1d5;
 }
 
 html.dark input,
@@ -134,7 +149,7 @@ html.dark .hover\:bg-slate-100:hover {
 
 html.dark .hover\:bg-indigo-50:hover,
 html.dark .hover\:bg-indigo-100:hover {
-  background-color: rgba(49, 46, 129, 0.65);
+  background-color: rgba(122, 103, 152, 0.38);
 }
 
 /* Custom scrollbar */

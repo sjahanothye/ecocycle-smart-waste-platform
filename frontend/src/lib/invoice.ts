@@ -49,8 +49,8 @@ export function printCollectionInvoice(
     body { font-family: system-ui, -apple-system, sans-serif; color: #0f172a; margin: 0; padding: 32px; background: #fff; }
     .card { max-width: 720px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 16px; padding: 32px; }
     .header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid #eef2ff; padding-bottom: 20px; }
-    .brand { font-size: 24px; font-weight: 800; color: #312e81; }
-    .brand span { color: #0891b2; }
+    .brand { font-size: 24px; font-weight: 800; color: #4c3e63; }
+    .brand span { color: #7a6798; }
     .badge { display: inline-block; padding: 6px 12px; border-radius: 999px; background: #dcfce7; color: #166534; font-size: 12px; font-weight: 700; }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; font-size: 13px; }
     .label { color: #64748b; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 4px; }
@@ -58,8 +58,8 @@ export function printCollectionInvoice(
     th { text-align: left; background: #f8fafc; color: #475569; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; font-size: 11px; text-transform: uppercase; }
     td { padding: 12px; border-bottom: 1px solid #f1f5f9; }
     .total-box { margin-top: 20px; display: flex; justify-content: flex-end; }
-    .total-inner { background: #eef2ff; border-radius: 12px; padding: 14px 20px; text-align: right; }
-    .total-amount { font-size: 22px; font-weight: 800; color: #312e81; }
+    .total-inner { background: #f6f4f9; border-radius: 12px; padding: 14px 20px; text-align: right; }
+    .total-amount { font-size: 22px; font-weight: 800; color: #4c3e63; }
     .footer { margin-top: 32px; padding-top: 16px; border-top: 1px dashed #cbd5e1; font-size: 12px; color: #64748b; display: flex; justify-content: space-between; }
     @media print { body { padding: 0; } .card { border: none; } }
   </style>
@@ -149,10 +149,10 @@ export function printPaymentTransactionReceipt(payment: PaymentRecord) {
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; color: #0f172a; margin: 0; padding: 32px; }
     .card { max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; }
-    .brand { font-size: 22px; font-weight: 800; color: #312e81; }
-    .brand span { color: #0891b2; }
+    .brand { font-size: 22px; font-weight: 800; color: #4c3e63; }
+    .brand span { color: #7a6798; }
     .row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
-    .total { margin-top: 18px; background: #eef2ff; padding: 14px 18px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .total { margin-top: 18px; background: #f6f4f9; padding: 14px 18px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; }
     @media print { body { padding: 0; } .card { border: none; } }
   </style>
 </head>

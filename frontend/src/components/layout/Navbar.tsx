@@ -55,7 +55,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-indigo-100 bg-white/90 backdrop-blur-md">
       {showAnnouncement && (
-        <div className="relative bg-gradient-to-r from-indigo-900 via-indigo-700 to-cyan-700 px-8 py-1.5 text-center text-[11px] font-medium text-white sm:text-xs">
+        <div className="relative bg-gradient-to-r from-[#4c3e63] via-[#7a6798] to-[#63527e] px-8 py-1.5 text-center text-[11px] font-medium text-white sm:text-xs">
           <span>
             Dhaka Metro Active Zones • Same-Day Pickup Scheduling • Transparent Actual-Weight Billing in ৳
           </span>

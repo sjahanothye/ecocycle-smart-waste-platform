@@ -192,7 +192,7 @@ export default function HomePage() {
   return (
     <div className="overflow-x-hidden">
       {/* SECTION 1: HERO */}
-      <section className="relative bg-gradient-to-br from-slate-950 via-indigo-950 to-cyan-950 text-white">
+      <section className="relative bg-gradient-to-br from-[#1f182c] via-[#4c3e63] to-[#7a6798] text-white">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-24">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -200,15 +200,15 @@ export default function HomePage() {
             transition={{ duration: 0.5 }}
             className="space-y-6"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/15 px-3.5 py-1.5 text-xs font-semibold text-cyan-200">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-[#ece8f3]">
               <Sparkles className="h-3.5 w-3.5" />
               Smart Waste Collection & Recycling Platform
             </span>
             <h1 className="text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
               Turn Everyday Waste Into{' '}
-              <span className="text-cyan-300">Measurable Impact</span>
+              <span className="text-[#d9d1e7]">Measurable Impact</span>
             </h1>
-            <p className="max-w-xl text-base leading-relaxed text-indigo-100/90 sm:text-lg">
+            <p className="max-w-xl text-base leading-relaxed text-[#ece8f3]/90 sm:text-lg">
               Request doorstep waste pickups in minutes, get accurate per-kg
               weighing by verified operators, pay transparently in ৳, and track
               how much of your waste gets recycled.
@@ -216,7 +216,7 @@ export default function HomePage() {
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href={pickupHref}
-                className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-lg transition hover:bg-cyan-300"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#4c3e63] shadow-lg transition hover:bg-[#ece8f3]"
               >
                 Request Waste Pickup
                 <ArrowRight className="h-4 w-4" />
@@ -230,22 +230,22 @@ export default function HomePage() {
             </div>
             <div className="grid grid-cols-3 gap-4 border-t border-white/15 pt-6">
               <div>
-                <p className="text-2xl font-extrabold text-cyan-300">
+                <p className="text-2xl font-extrabold text-[#ece8f3]">
                   {stats?.activeCategories ?? categories.length}
                 </p>
-                <p className="text-xs text-indigo-100/80">Active Categories</p>
+                <p className="text-xs text-[#d9d1e7]">Active Categories</p>
               </div>
               <div>
-                <p className="text-2xl font-extrabold text-cyan-300">
+                <p className="text-2xl font-extrabold text-[#ece8f3]">
                   {stats?.activeAreas ?? areas.length}
                 </p>
-                <p className="text-xs text-indigo-100/80">Service Areas</p>
+                <p className="text-xs text-[#d9d1e7]">Service Areas</p>
               </div>
               <div>
-                <p className="text-2xl font-extrabold text-cyan-300">
+                <p className="text-2xl font-extrabold text-[#ece8f3]">
                   {liveRecycledKg} kg
                 </p>
-                <p className="text-xs text-indigo-100/80">Waste Recycled</p>
+                <p className="text-xs text-[#d9d1e7]">Waste Recycled</p>
               </div>
             </div>
           </motion.div>
@@ -285,7 +285,7 @@ export default function HomePage() {
           </div>
 
           <div className="flex items-center gap-4 rounded-2xl border border-indigo-100 bg-indigo-50/50 p-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-cyan-600 text-white">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#63527e] text-white">
               <Wind className="h-6 w-6" />
             </div>
             <div>
@@ -638,7 +638,7 @@ export default function HomePage() {
             />
           </div>
           <div className="space-y-6">
-            <span className="inline-flex items-center gap-2 rounded-full bg-cyan-500/15 px-3 py-1 text-xs font-semibold text-cyan-300">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#7a6798]/25 px-3 py-1 text-xs font-semibold text-[#d9d1e7]">
               <Leaf className="h-3.5 w-3.5" />
               Recycling Awareness
             </span>

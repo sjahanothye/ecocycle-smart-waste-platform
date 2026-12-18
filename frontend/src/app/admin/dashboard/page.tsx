@@ -174,8 +174,8 @@ export default function AdminDashboardPage() {
                   <YAxis fontSize={12} allowDecimals={false} />
                   <Tooltip />
                   <Legend />
-                  <Bar dataKey="requests" name="Total" fill="#0284c7" radius={[6, 6, 0, 0]} />
-                  <Bar dataKey="completed" name="Completed" fill="#4f46e5" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="requests" name="Total" fill="#9f8cba" radius={[6, 6, 0, 0]} />
+                  <Bar dataKey="completed" name="Completed" fill="#7A6798" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             ) : (
@@ -203,7 +203,7 @@ export default function AdminDashboardPage() {
                     type="monotone"
                     dataKey="revenue"
                     name="Revenue (৳)"
-                    stroke="#4f46e5"
+                    stroke="#7A6798"
                     strokeWidth={3}
                     dot={{ r: 4 }}
                   />

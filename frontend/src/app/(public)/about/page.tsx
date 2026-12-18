@@ -75,7 +75,7 @@ export default function AboutPage() {
           </Link>
           <Link
             href="/register"
-            className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-bold text-slate-950 hover:bg-cyan-300"
+            className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-sm font-bold text-[#4c3e63] hover:bg-[#ece8f3]"
           >
             Get Started <ArrowRight className="h-4 w-4" />
           </Link>
