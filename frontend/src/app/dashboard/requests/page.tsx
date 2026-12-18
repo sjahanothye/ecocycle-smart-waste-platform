@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { Search, ArrowUpDown, Eye } from 'lucide-react';
+import { Search, ArrowUpDown, Eye, CreditCard } from 'lucide-react';
 import { apiFetch } from '@/lib/api';
 import type { CollectionRequest, PaginationMeta } from '@/lib/types';
 import { formatCurrency, formatDate } from '@/lib/utils';
@@ -176,13 +176,25 @@ export default function CustomerRequestsPage() {
                         <PaymentStatusBadge status={req.paymentStatus} />
                       </td>
                       <td className="px-4 py-3 text-right">
-                        <Link
-                          href={`/dashboard/requests/${req._id}`}
-                          className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-800 hover:bg-indigo-100"
-                        >
-                          <Eye className="h-3.5 w-3.5" />
-                          View
-                        </Link>
+                        <div className="inline-flex items-center gap-1.5">
+                          {req.status === 'AWAITING_PAYMENT' &&
+                            req.paymentStatus !== 'PAID' && (
+                              <Link
+                                href={`/dashboard/requests/${req._id}`}
+                                className="inline-flex items-center gap-1 rounded-lg bg-indigo-700 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-800"
+                              >
+                                <CreditCard className="h-3.5 w-3.5" />
+                                Pay
+                              </Link>
+                            )}
+                          <Link
+                            href={`/dashboard/requests/${req._id}`}
+                            className="inline-flex items-center gap-1 rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-800 hover:bg-indigo-100"
+                          >
+                            <Eye className="h-3.5 w-3.5" />
+                            View
+                          </Link>
+                        </div>
                       </td>
                     </tr>
                   ))}
