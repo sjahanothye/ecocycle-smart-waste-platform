@@ -13,7 +13,9 @@ export const auth = betterAuth({
   }),
   baseURL: env.betterAuthUrl,
   secret: env.betterAuthSecret,
-  trustedOrigins: [env.frontendUrl, env.betterAuthUrl],
+  trustedOrigins: Array.from(
+    new Set([...env.allowedOrigins, env.betterAuthUrl])
+  ),
   emailAndPassword: {
     enabled: true,
     requireEmailVerification: false,
