@@ -509,6 +509,46 @@ async function seed() {
       supportedCategories: ['Organic & Green Waste', 'Paper & Cardboard'],
       isActive: true,
     },
+    {
+      name: 'Buriganga South Recovery Hub',
+      address: 'Plot 22, Postogola Eco Zone, Shyampur',
+      city: 'Old Dhaka',
+      phone: '+8801733000004',
+      supportedCategories: ['Plastic & Polymers', 'Metal & Aluminum', 'Glass Containers'],
+      isActive: true,
+    },
+    {
+      name: 'Dhaka E-Waste & Battery Lab',
+      address: '105 Hazaribagh Tech Park',
+      city: 'Dhaka',
+      phone: '+8801733000005',
+      supportedCategories: ['Electronic Waste (E-Waste)', 'Batteries & Power Cells', 'Metal & Aluminum'],
+      isActive: true,
+    },
+    {
+      name: 'ReThread Textile & Wood Plant',
+      address: 'Sector 4, Konabari Industrial Belt',
+      city: 'Dhaka',
+      phone: '+8801733000006',
+      supportedCategories: ['Textile & Garment Scrap', 'Wood & Furniture Waste', 'Paper & Cardboard'],
+      isActive: true,
+    },
+    {
+      name: 'Metro Rubber & Tyre Reclaim',
+      address: 'Plot 7, Demra-Matuail Green Zone',
+      city: 'Dhaka',
+      phone: '+8801733000007',
+      supportedCategories: ['Rubber & Tires', 'Plastic & Polymers'],
+      isActive: true,
+    },
+    {
+      name: 'PureDrop BioDiesel & Pharma Hub',
+      address: '44 Keraniganj Eco Industrial Block',
+      city: 'Old Dhaka',
+      phone: '+8801733000008',
+      supportedCategories: ['Used Cooking Oil & Fats', 'Medical Packaging (Non-Infectious)'],
+      isActive: true,
+    },
   ];
 
   for (const center of centers) {
